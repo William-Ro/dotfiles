@@ -22,7 +22,7 @@ with lib; {
     username = "deishuu";
     usermail = "me@ceapot.com";
 
-    # Git configuration (can be different from system username)
+    # Git configuration
     gitUsername = "William-Ro";
     gitUsermail = "me@ceapot.com";
 
