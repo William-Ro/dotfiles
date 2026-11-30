@@ -184,10 +184,7 @@ See the table at the top of this document.
 
 | File                                                                                                 | Encodes                                                                                                                                  |
 | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| [AGENTS.md](AGENTS.md)                                                                               | Short router to this document, `.github/copilot-instructions.md`, both scoped instructions files, and `docs/`.                           |
-| [.github/copilot-instructions.md](.github/copilot-instructions.md)                                   | Always-loaded repo conventions and validation commands.                                                                                  |
-| [.github/instructions/nix-modules.instructions.md](.github/instructions/nix-modules.instructions.md) | Scoped (via `applyTo`) to `hosts/**/*.nix`, `homes/**/*.nix`, `modules/**/*.nix`, `bootstrap/**/*.nix` — module/host-adding conventions. |
-| [.github/instructions/pr-workflow.instructions.md](.github/instructions/pr-workflow.instructions.md) | Branch/commit/push/PR workflow and Conventional Commits format.                                                                          |
+| [AGENTS.md](AGENTS.md)                                                                               | Short router to this document and `docs/`.                                                                                                |
 
 No `CONTRIBUTING.md` or `CODEOWNERS` file found. `[UNVERIFIED beyond a
 root/.github listing]`.
