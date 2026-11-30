@@ -14,13 +14,6 @@ Code, Codex, Cursor, etc.), not just one tool.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — full technical deep-dive: tech stack,
   directory layout, the `bootstrap/` flake-output generator, module
   composition, known gotchas.
-- [.github/copilot-instructions.md](.github/copilot-instructions.md) — repo
-  conventions and validation commands. Read before editing anything under
-  `hosts/`, `homes/`, `modules/`, or `bootstrap/`.
-- [.github/instructions/nix-modules.instructions.md](.github/instructions/nix-modules.instructions.md) —
-  scoped conventions for Nix host/home/module files specifically.
-- [.github/instructions/pr-workflow.instructions.md](.github/instructions/pr-workflow.instructions.md) —
-  how to carry a change through to an open PR.
 - [decisions/](docs/decisions/README.md) — lasting decisions and their
   rationale. Check here before "fixing" something that looks wrong; it may be
   intentional (e.g. a driver version pin).
@@ -59,11 +52,6 @@ by an existing convention, an instructions file, or a record in
 `docs/decisions/`. A configurable default, or "it happened to be set this
 way," is **not** authority. If no settled answer exists, stop and ask instead
 of inventing one.
-
-## Working with git
-
-See [.github/instructions/pr-workflow.instructions.md](.github/instructions/pr-workflow.instructions.md)
-for the branch/commit/push/PR workflow and Conventional Commits format.
 
 ## Stop and ask before
 
