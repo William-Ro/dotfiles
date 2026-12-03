@@ -19,6 +19,15 @@ let
     let
       pkgs = nixpkgs.legacyPackages.${system};
 
+      pre-commit-check = inputs.git-hooks.lib.${system}.run {
+        src = self;
+        hooks = {
+          nixfmt.enable = true;
+          deadnix.enable = true;
+          statix.enable = true;
+        };
+      };
+
       mapHosts = builtins.mapAttrs (
         hostName: path:
         lib.nixosSystem {
@@ -60,12 +69,15 @@ let
     in
     {
       formatter.${system} = pkgs.nixfmt;
+      checks.${system}.pre-commit-check = pre-commit-check;
       devShells.${system}.default = pkgs.mkShell {
         packages = [
           pkgs.nixfmt
           pkgs.home-manager
-        ];
+        ]
+        ++ pre-commit-check.enabledPackages;
         shellHook = ''
+          ${pre-commit-check.shellHook}
           export PS1='\[\e[1;32m\][${system}:\w]\$\[\e[0m\] '
           echo
           echo "‹os›: ${builtins.concatStringsSep ", " (builtins.attrNames hosts)}"
