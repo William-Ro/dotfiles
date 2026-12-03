@@ -40,7 +40,18 @@
       fluxcd-operator
       k9s
       chromium
+
+      # AI
+      herdr
+      claude-code
+      antigravity-cli
+      codex
+      github-copilot-cli
+      cursor-cli
     ];
+
+    # the nixpkgs copilot runs as `node .../index.js`, which herdr can't recognize without this hint
+    shellAliases.copilot = "HERDR_AGENT=copilot copilot";
   };
 
   gtk = {
