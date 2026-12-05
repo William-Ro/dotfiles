@@ -24,6 +24,15 @@
 
       log-lines = lib.mkDefault 25;
 
+      # llm-agents (Hermes Agent) is only prebuilt on numtide's binary cache.
+      # The flake sets these in its own nixConfig, but that is ignored for an
+      # untrusted input, so without this hermes-agent is built from source
+      # (npm deps + a uv2nix Python env) instead of downloaded.
+      extra-substituters = [ "https://cache.numtide.com" ];
+      extra-trusted-public-keys = [
+        "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      ];
+
       # Avoid disk full issues
       max-free = lib.mkDefault (3000 * 1024 * 1024);
       min-free = lib.mkDefault (512 * 1024 * 1024);
