@@ -4,7 +4,7 @@
 
 This repo's `nix.gc` runs weekly and deletes store paths older than 1 week
 (`modules/system/nix.nix` — `gc.automatic = true`, `gc.options =
-"--delete-older-than 1w"`). **A generation older than ~7 days may already be
+"--delete-older-than 7d"`). **A generation older than ~7 days may already be
 garbage-collected and unavailable to roll back to**, even though it still
 shows up in the generations list below until the next GC run actually prunes
 it. Don't assume last month's generation is still there.
