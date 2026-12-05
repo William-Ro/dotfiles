@@ -122,6 +122,7 @@ before opening a PR (see Developer gotchas below).
 | --------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `nixpkgs`                                           | `nixpkgs-unstable` (rolling, pinned only by `flake.lock` revision)         | [`flake.nix#L5`](flake.nix)                                                                                                                                                                                                                        |
 | `home-manager`                                      | Tracks `nixpkgs` via `inputs.nixpkgs.follows`                              | [`flake.nix#L7-L10`](flake.nix)                                                                                                                                                                                                                    |
+| `llm-agents` (Hermes Agent)                         | `github:numtide/llm-agents.nix` (not in nixpkgs)                           | [`flake.nix#L12-L15`](flake.nix)                                                                                                                                                                                                                   |
 | NixOS/home-manager state version (both hosts/homes) | `"24.05"`                                                                  | [`hosts/desktop/default.nix#L58`](hosts/desktop/default.nix), [`hosts/laptop/default.nix#L58`](hosts/laptop/default.nix), [`homes/desktop/default.nix#L69`](homes/desktop/default.nix), [`homes/laptop/default.nix#L70`](homes/laptop/default.nix) |
 | NVIDIA driver (desktop only)                        | `nvidiaPackages.stable` (switched from `.latest` after a crash regression) | [`hosts/desktop/nvidia.nix#L42-L51`](hosts/desktop/nvidia.nix)                                                                                                                                                                                     |
 | CI runner image                                     | `ubuntu-latest` (GitHub-hosted)                                            | all workflow files                                                                                                                                                                                                                                 |
@@ -247,7 +248,7 @@ See the Tech-stack detection table in Part 1.
 flowchart LR
     dev["Developer (deishuu)"]
     repo["William-Ro/dotfiles\n(this flake)"]
-    nixpkgs["nixpkgs-unstable\n+ home-manager"]
+    nixpkgs["nixpkgs-unstable\n+ home-manager\n+ llm-agents"]
     gha["GitHub Actions"]
     ghw["William-Ro/github-workflows\n(shared reusable workflows)"]
     rconf["William-Ro/renovate-config\n(shared Renovate preset)"]
