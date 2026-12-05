@@ -9,10 +9,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Deliberately no `inputs.nixpkgs.follows`: llm-agents' `packages` output
+    # eagerly evaluates every package's meta to filter by platform, so pinning
+    # it to an older nixpkgs hard-fails the whole set (ccusage needs
+    # `rust_1_100`, absent before nixpkgs 2026-11-2x). Its own nixpkgs is
+    # CI-tested and matches the numtide binary cache.
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs =
