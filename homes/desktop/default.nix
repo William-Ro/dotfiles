@@ -2,8 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
-  system,
   ...
 }:
 {
@@ -49,8 +47,6 @@
       codex
       github-copilot-cli
       cursor-cli
-      # not in nixpkgs yet; comes from the llm-agents flake input
-      inputs.llm-agents.packages.${system}.hermes-agent
     ];
 
     # the nixpkgs copilot runs as `node .../index.js`, which herdr can't recognize without this hint
