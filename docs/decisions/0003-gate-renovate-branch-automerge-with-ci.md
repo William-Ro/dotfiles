@@ -11,7 +11,7 @@ Accepted.
 `.renovaterc.json` extends the shared `github>William-Ro/renovate-config//default.json5`,
 which sets `automerge: true, automergeType: "branch"` for `minor`/`patch`/`pin`/`digest`/`pinDigest`
 update types. Flake inputs tracked by git revision (`nixpkgs-unstable`,
-`home-manager`, `llm-agents`) have no real version, so
+`home-manager`) have no real version, so
 Renovate classifies their bumps as `digest` updates — the common case for
 this repo. Renovate pushes these straight to a `renovate/*` branch and merges
 it into `main` itself once that branch's required status checks pass; it
