@@ -4,7 +4,7 @@
 | ----------- | ------------------------------------------ |
 | Remote      | `git@github.com:William-Ro/dotfiles`       |
 | Branch      | `main`                                     |
-| HEAD commit | `7622a92a1a0852fe2f2be8dcc38f4b83affad6c2` |
+| HEAD commit | `e4389aab82d470bd9aa747360dc403a59b43159e` |
 | License     | None found in checkout `[UNVERIFIED]`      |
 
 This document describes the repository as of the commit above. It is generated
@@ -27,20 +27,18 @@ machines (`desktop`, `laptop`), built from a shared pool of modules.
 
 ### Tech-stack detection table
 
-| Layer                          | Technology                                                     | Evidence                                                                                                     |
-| ------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Package/config language        | Nix (flakes)                                                   | [`flake.nix`](flake.nix)                                                                                     |
-| OS configuration               | NixOS, `nixpkgs-unstable` channel                              | [`flake.nix#L6`](flake.nix)                                                                                  |
-| User-environment configuration | home-manager (`nix-community/home-manager`, follows `nixpkgs`) | [`flake.nix#L8-L11`](flake.nix)                                                                              |
-| Firefox extensions             | `rycee/nur-expressions` (`firefox-addons` flake input)         | [`flake.nix#L13-L17`](flake.nix)                                                                             |
-| Neovim distro                  | `nix4nvchad`                                                   | [`flake.nix#L19-L23`](flake.nix), [`modules/common/nvchad.nix`](modules/common/nvchad.nix)                   |
-| Formatter                      | `nixfmt` (RFC-style)                                           | [`bootstrap/default.nix#L31,L68`](bootstrap/default.nix), CI `nixfmt --check`                                |
+| Layer                          | Technology                                                     | Evidence                                                                                                                            |
+| ------------------------------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Package/config language        | Nix (flakes)                                                   | [`flake.nix`](flake.nix)                                                                                                            |
+| OS configuration               | NixOS, `nixpkgs-unstable` channel                              | [`flake.nix#L5`](flake.nix)                                                                                                         |
+| User-environment configuration | home-manager (`nix-community/home-manager`, follows `nixpkgs`) | [`flake.nix#L7-L10`](flake.nix)                                                                                                     |
+| Formatter                      | `nixfmt` (RFC-style)                                           | [`bootstrap/default.nix#L62`](bootstrap/default.nix), CI `nixfmt --check`                                                           |
 | Lint (required)                | `deadnix`, `statix`                                            | [`.github/workflows/ci-pr.yml`](.github/workflows/ci-pr.yml), [decisions/0004](docs/decisions/0004-make-deadnix-statix-required.md) |
-| Dependency automation          | Renovate, via shared org config + shared reusable workflow     | [`.renovaterc.json`](.renovaterc.json), [`.github/workflows/renovate.yaml`](.github/workflows/renovate.yaml) |
-| CI runner                      | GitHub Actions, `cachix/install-nix-action`                    | [`.github/workflows/ci-pr.yml`](.github/workflows/ci-pr.yml)                                                 |
-| Desktop environment            | GNOME (Wayland, GDM)                                           | [`modules/gnome/default.nix`](modules/gnome/default.nix)                                                     |
-| Containers                     | Podman (Docker-compatible socket)                              | [`modules/system/virtualisation.nix`](modules/system/virtualisation.nix)                                     |
-| GPU (desktop only)             | NVIDIA proprietary driver, `.stable` channel                   | [`hosts/desktop/nvidia.nix`](hosts/desktop/nvidia.nix)                                                       |
+| Dependency automation          | Renovate, via shared org config + shared reusable workflow     | [`.renovaterc.json`](.renovaterc.json), [`.github/workflows/renovate.yaml`](.github/workflows/renovate.yaml)                        |
+| CI runner                      | GitHub Actions, `cachix/install-nix-action`                    | [`.github/workflows/ci-pr.yml`](.github/workflows/ci-pr.yml)                                                                        |
+| Desktop environment            | GNOME (Wayland, GDM)                                           | [`modules/gnome/default.nix`](modules/gnome/default.nix)                                                                            |
+| Containers                     | Podman (Docker-compatible socket)                              | [`modules/system/virtualisation.nix`](modules/system/virtualisation.nix)                                                            |
+| GPU (desktop only)             | NVIDIA proprietary driver, `.stable` channel                   | [`hosts/desktop/nvidia.nix`](hosts/desktop/nvidia.nix)                                                                              |
 
 ### Entry points
 
@@ -54,7 +52,7 @@ function, consumed by the Nix CLI:
    path's `mapHomes`, producing `homeConfigurations.<home>`, the user
    environment closure.
 3. **`nix develop`** drops into `devShells.<system>.default`
-   ([`bootstrap/default.nix#L58-L75`](bootstrap/default.nix)), which exposes
+   ([`bootstrap/default.nix#L63-L83`](bootstrap/default.nix)), which exposes
    two shell functions, `os` (`nixos-rebuild switch --flake .#$1`) and `hm`
    (`home-manager switch --flake .#$1`), as the documented way to apply either
    configuration — there is no separate deploy script.
@@ -67,8 +65,8 @@ function, consumed by the Nix CLI:
 | `nix flake check --no-build`                                                            | Evaluate the flake (schema/type errors) without building derivations | same job                                                                  |
 | `nix shell nixpkgs#deadnix --command deadnix --exclude result`                          | Dead-code lint                                                       | same job — **required** (decisions/0004)                                  |
 | `nix shell nixpkgs#statix --command statix check`                                       | Nix anti-pattern lint                                                | same job — **required** (decisions/0004)                                  |
-| `nixos-rebuild switch --flake .#<host>` (via the `os` devShell helper)                  | Apply a NixOS system configuration to a live host                    | [`bootstrap/default.nix#L73`](bootstrap/default.nix)                      |
-| `home-manager switch --flake .#<home>` (via the `hm` devShell helper)                   | Apply a home-manager user configuration                              | [`bootstrap/default.nix#L70`](bootstrap/default.nix)                      |
+| `nixos-rebuild switch --flake .#<host>` (via the `os` devShell helper)                  | Apply a NixOS system configuration to a live host                    | [`bootstrap/default.nix#L80`](bootstrap/default.nix)                      |
+| `home-manager switch --flake .#<home>` (via the `hm` devShell helper)                   | Apply a home-manager user configuration                              | [`bootstrap/default.nix#L76`](bootstrap/default.nix)                      |
 
 **CI enforcement:** `CI PR` (`syntax` job: format check, flake check,
 `deadnix`, `statix` — all required, see
@@ -109,7 +107,7 @@ before opening a PR (see Developer gotchas below).
 | [`bootstrap/lib.nix`](bootstrap/lib.nix)         | Custom `lib` extensions: `autoloadedModules` (auto-discovers every `.nix` file under `modules/autoload/`) and `imports` (a helper that resolves bare strings like `"system/nix"` to `../modules/system/nix.nix`). |
 | `hosts/<name>/`                                  | One directory per physical machine's NixOS configuration (`default.nix`, `hardware-configuration.nix`, plus machine-specific extras like `desktop/nvidia.nix`).                                                   |
 | `homes/<name>/`                                  | One directory per machine's home-manager user configuration — note the directory is keyed by **machine name**, not username; there is one home profile per host, not per-user.                                    |
-| `modules/autoload/`                              | Modules applied to **every** NixOS and home-manager configuration automatically, with no explicit import — discovered by filename at eval time ([`bootstrap/lib.nix#L4-L9`](bootstrap/lib.nix)).                  |
+| `modules/autoload/`                              | Modules applied to **every** NixOS and home-manager configuration automatically, with no explicit import — discovered by filename at eval time ([`bootstrap/lib.nix#L3-L10`](bootstrap/lib.nix)).                  |
 | `modules/common/`                                | Home-manager modules shared by both machines' home profiles (shell, editor, git, terminal apps, desktop apps), explicitly imported via `lib.imports [...]`.                                                       |
 | `modules/system/`                                | NixOS system-level modules shared by both hosts (nix daemon settings, system packages/fonts, locale, audio, virtualisation).                                                                                      |
 | `modules/gaming/`                                | Steam/gaming-related home-manager module, opted into by both home profiles.                                                                                                                                       |
@@ -122,12 +120,12 @@ before opening a PR (see Developer gotchas below).
 
 | Component                                           | Version pin                                                                | Evidence                                                                                                                                                                                                                                           |
 | --------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `nixpkgs`                                           | `nixpkgs-unstable` (rolling, pinned only by `flake.lock` revision)         | [`flake.nix#L6`](flake.nix)                                                                                                                                                                                                                        |
-| `home-manager`                                      | Tracks `nixpkgs` via `inputs.nixpkgs.follows`                              | [`flake.nix#L9-L11`](flake.nix)                                                                                                                                                                                                                    |
-| NixOS/home-manager state version (both hosts/homes) | `"24.05"`                                                                  | [`hosts/desktop/default.nix#L55`](hosts/desktop/default.nix), [`hosts/laptop/default.nix#L52`](hosts/laptop/default.nix), [`homes/desktop/default.nix#L37`](homes/desktop/default.nix), [`homes/laptop/default.nix#L36`](homes/laptop/default.nix) |
-| NVIDIA driver (desktop only)                        | `nvidiaPackages.stable` (switched from `.latest` after a crash regression) | [`hosts/desktop/nvidia.nix#L28-L38`](hosts/desktop/nvidia.nix)                                                                                                                                                                                     |
+| `nixpkgs`                                           | `nixpkgs-unstable` (rolling, pinned only by `flake.lock` revision)         | [`flake.nix#L5`](flake.nix)                                                                                                                                                                                                                        |
+| `home-manager`                                      | Tracks `nixpkgs` via `inputs.nixpkgs.follows`                              | [`flake.nix#L7-L10`](flake.nix)                                                                                                                                                                                                                    |
+| NixOS/home-manager state version (both hosts/homes) | `"24.05"`                                                                  | [`hosts/desktop/default.nix#L58`](hosts/desktop/default.nix), [`hosts/laptop/default.nix#L58`](hosts/laptop/default.nix), [`homes/desktop/default.nix#L69`](homes/desktop/default.nix), [`homes/laptop/default.nix#L70`](homes/laptop/default.nix) |
+| NVIDIA driver (desktop only)                        | `nvidiaPackages.stable` (switched from `.latest` after a crash regression) | [`hosts/desktop/nvidia.nix#L42-L51`](hosts/desktop/nvidia.nix)                                                                                                                                                                                     |
 | CI runner image                                     | `ubuntu-latest` (GitHub-hosted)                                            | all workflow files                                                                                                                                                                                                                                 |
-| `cachix/install-nix-action`                         | pinned by commit SHA, `# v31`                                              | [`.github/workflows/ci-pr.yml#L28`](.github/workflows/ci-pr.yml)                                                                                                                                                                                   |
+| `cachix/install-nix-action`                         | pinned by commit SHA, `# v32`                                              | [`.github/workflows/ci-pr.yml#L27`](.github/workflows/ci-pr.yml)                                                                                                                                                                                   |
 
 `system.stateVersion`/`home.stateVersion` are compatibility markers for
 on-disk format/default changes, not a "current version" field — NixOS/HM
@@ -144,7 +142,7 @@ standard NixOS/home-manager convention.
 - The NVIDIA driver pin has a documented, intentional downgrade from
   `.latest` to `.stable` due to a `gnome-shell` crash regression, with a
   revert condition noted inline
-  ([`hosts/desktop/nvidia.nix#L28-L38`](hosts/desktop/nvidia.nix)) — not
+  ([`hosts/desktop/nvidia.nix#L42-L51`](hosts/desktop/nvidia.nix)) — not
   neglect, a live tradeoff to revisit.
 - `boot.initrd.systemd.enable` was removed from host configs because the
   "scripted initrd" it toggled was itself removed upstream (commit `d684f15`,
@@ -163,7 +161,7 @@ standard NixOS/home-manager convention.
   host/home via `lib.imports [...]` string paths.
 - **Background jobs:** none authored; `nix.gc` (weekly store garbage
   collection) and `nix.optimise.automatic`
-  ([`modules/system/nix.nix#L36-L40`](modules/system/nix.nix)) are
+  ([`modules/system/nix.nix#L45-L51`](modules/system/nix.nix)) are
   NixOS-managed systemd timers that behave like background jobs once applied.
 - **CI/CD:** see Commands & Verification Inventory above. There is no
   "deploy" step in CI — applying a configuration to a physical machine is a
@@ -194,16 +192,16 @@ root/.github listing]`.
 - **`homes/<name>/` is keyed by machine, not by user.** There is one home
   profile per host (`desktop`, `laptop`), not a reusable per-username profile
   — adding a second user on the same machine isn't a supported shape today
-  without restructuring. `[INFERRED]` from `flake.nix#L23-L26` and the
+  without restructuring. `[INFERRED]` from `flake.nix#L21-L26` and the
   `homes`/`hosts` directory layout.
 - **`modules/autoload/` applies to every configuration with no explicit
   import** — a new file dropped there silently becomes global. This is by
-  design ([`bootstrap/lib.nix#L4-L9`](bootstrap/lib.nix)), but easy to forget
+  design ([`bootstrap/lib.nix#L3-L10`](bootstrap/lib.nix)), but easy to forget
   when adding a file to that specific directory versus `modules/common/` or
   `modules/system/`.
 - **`lib.imports` resolves bare strings relative to `modules/`,** trying a
   directory's `default.nix` first, then `<path>.nix`
-  ([`bootstrap/lib.nix#L13-L24`](bootstrap/lib.nix)) — a typo'd string import
+  ([`bootstrap/lib.nix#L13-L27`](bootstrap/lib.nix)) — a typo'd string import
   fails at eval time with a Nix path error, not a clear "module not found"
   message.
 - **CI does not build anything, anywhere, anymore** — `ci-pr.yml` only
@@ -226,7 +224,7 @@ root/.github listing]`.
 - The `Renovate` workflow itself is not authored here; it calls the shared
   reusable workflow `William-Ro/github-workflows/.github/workflows/renovate.yaml`,
   pinned to a commit SHA
-  ([`.github/workflows/renovate.yaml#L13`](.github/workflows/renovate.yaml)) —
+  ([`.github/workflows/renovate.yaml#L23`](.github/workflows/renovate.yaml)) —
   again, the same shared workflow `William-Ro/homelab` calls. These two repos
   and `William-Ro/renovate-config` / `William-Ro/github-workflows` form a
   small personal multi-repo ecosystem sharing dependency-automation tooling,
@@ -249,7 +247,7 @@ See the Tech-stack detection table in Part 1.
 flowchart LR
     dev["Developer (deishuu)"]
     repo["William-Ro/dotfiles\n(this flake)"]
-    nixpkgs["nixpkgs-unstable\n+ home-manager\n+ firefox-addons + nix4nvchad"]
+    nixpkgs["nixpkgs-unstable\n+ home-manager"]
     gha["GitHub Actions"]
     ghw["William-Ro/github-workflows\n(shared reusable workflows)"]
     rconf["William-Ro/renovate-config\n(shared Renovate preset)"]
@@ -334,7 +332,7 @@ sequenceDiagram
   `imports`-only coupling seen in every file read.
 - `modules/autoload/` modules must not assume any specific host/home — they
   apply unconditionally to all of them
-  ([`bootstrap/lib.nix#L4-L9`](bootstrap/lib.nix)), so anything host-specific
+  ([`bootstrap/lib.nix#L3-L10`](bootstrap/lib.nix)), so anything host-specific
   belongs in `hosts/`/`homes/` or an explicitly-imported module instead.
 
 ### Cross-cutting concerns
@@ -342,8 +340,8 @@ sequenceDiagram
 | Concern                                        | Location                                                                                                                     | Evidence                                                                                                                   |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Shared identity (username, git identity, font) | `modules/autoload/config.nix`, a NixOS-module-style `options`/`config` pair available everywhere                             | [`modules/autoload/config.nix`](modules/autoload/config.nix)                                                               |
-| Hostname                                       | `modules/autoload/hostname.nix`, set from `specialArgs.hostName`                                                             | [`modules/autoload/hostname.nix`](modules/autoload/hostname.nix), [`bootstrap/default.nix#L19-L26`](bootstrap/default.nix) |
-| Secrets                                        | **None stored in-repo** — `programs.git.settings.credential.helper = "pass"` delegates to the external `pass` password store | [`modules/common/git.nix#L16`](modules/common/git.nix)                                                                     |
+| Hostname                                       | `modules/autoload/hostname.nix`, set from `specialArgs.hostName`                                                             | [`modules/autoload/hostname.nix`](modules/autoload/hostname.nix), [`bootstrap/default.nix#L26-L34`](bootstrap/default.nix) |
+| Secrets                                        | **None stored in-repo** — `programs.git.settings.credential.helper = "pass"` delegates to the external `pass` password store | [`modules/common/git.nix#L23`](modules/common/git.nix)                                                                     |
 | Formatting                                     | `nixfmt`, enforced in CI (`ci-pr.yml`, blocking)                                                                             | [`.github/workflows/ci-pr.yml`](.github/workflows/ci-pr.yml)                                                               |
 | Linting                                        | `deadnix`, `statix` — both required/blocking since decisions/0004                                                     | [`.github/workflows/ci-pr.yml`](.github/workflows/ci-pr.yml)                                                               |
 | Dependency updates                             | Renovate via shared org preset + shared reusable workflow                                                                    | [`.renovaterc.json`](.renovaterc.json), [`.github/workflows/renovate.yaml`](.github/workflows/renovate.yaml)               |
@@ -359,7 +357,7 @@ sequenceDiagram
 - **String-based module imports (`lib.imports ["system/nix" ...]`) instead of
   Nix path literals.** Trades compile-time path-checking for shorter,
   directory-root-relative import lists in every host/home file.
-  `[INFERRED]` from [`bootstrap/lib.nix#L11-L24`](bootstrap/lib.nix).
+  `[INFERRED]` from [`bootstrap/lib.nix#L13-L27`](bootstrap/lib.nix).
 - **CI validates and gates.** `ci-pr.yml` checks format/flake-eval pre-merge;
   the ruleset requires it (`Syntax & Lint`) plus a PR to merge to `main` —
   confirmed via the GitHub ruleset API
