@@ -14,6 +14,8 @@ Project knowledge is in the Obsidian vault (read `SCHEMA.md` there first):
   Check `projects/dotfiles/index` and the topic page before "fixing" something
   that looks intentional.
 
+Do not edit vault wiki pages. Hand off via vault-handoff to raw/inbox/ only.
+
 ## Verification
 
 ```sh
