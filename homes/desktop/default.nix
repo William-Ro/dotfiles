@@ -13,6 +13,7 @@
     "common/git"
     "common/home"
     "common/lazygit"
+    "common/ssh"
     "common/discord"
     "common/easyeffects"
     "common/vscode"
