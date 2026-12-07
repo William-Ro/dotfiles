@@ -7,6 +7,7 @@
 {
   imports = lib.imports [
     "common/alacritty"
+    "common/copilot"
     "common/fastfetch"
     "common/firefox"
     "common/git"
@@ -44,11 +45,8 @@
       claude-code
       antigravity-cli
       codex
-      github-copilot-cli
       cursor-cli
     ];
-
-    shellAliases.copilot = "HERDR_AGENT=copilot copilot";
   };
 
   gtk = {
