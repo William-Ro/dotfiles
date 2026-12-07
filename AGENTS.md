@@ -28,6 +28,9 @@ nix build .#homeConfigurations.<home>.activationPackage --dry-run
 
 CI runs only the first four; it builds nothing, so dry-run builds are on you.
 
+Do not add code comments: put rationale in the vault topic page's "Why / history".
+Fix root causes, not workarounds.
+
 ## Authority gate
 
 Before changing anything with no settled answer (package version, option
