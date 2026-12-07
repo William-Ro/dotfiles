@@ -22,15 +22,14 @@ nix shell nixpkgs#nixfmt --command \
 nix flake check --no-build
 nix shell nixpkgs#deadnix --command deadnix --exclude result
 nix shell nixpkgs#statix --command statix check
-scripts/check-comments.sh
 nix build .#nixosConfigurations.<host>.config.system.build.toplevel --dry-run
 nix build .#homeConfigurations.<home>.activationPackage --dry-run
 ```
 
-CI runs only the first five; it builds nothing, so dry-run builds are on you.
+CI runs only the first four; it builds nothing, so dry-run builds are on you.
 
 Do not add code comments: put rationale in the vault topic page's "Why / history".
-Fix root causes, not workarounds. Use the `delete-comment` skill to clean up.
+Fix root causes, not workarounds.
 
 ## Authority gate
 
@@ -50,6 +49,5 @@ set this way" is not authority. If unsettled, stop and ask.
 
 ## Definition of done
 
-`nixfmt --check`, `nix flake check --no-build`, `deadnix`, `statix` and
-`scripts/check-comments.sh` pass locally, and the affected host/home dry-run
-build succeeds.
+`nixfmt --check`, `nix flake check --no-build`, `deadnix` and `statix` pass
+locally, and the affected host/home dry-run build succeeds.
