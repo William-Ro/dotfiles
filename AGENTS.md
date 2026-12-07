@@ -2,17 +2,17 @@
 
 Personal Nix flake (NixOS + home-manager for `desktop` and `laptop`). Merging
 to `main` changes nothing live: the owner applies with `os <host>` / `hm <home>`.
-Applies to any coding agent.
 
 ## Where knowledge lives
 
 Project knowledge is in the Obsidian vault (read `SCHEMA.md` there first):
 
 - `projects/dotfiles/index.md` (entry), `architecture.md`, `bootstrap-generator.md`
-- `projects/dotfiles/workflows.md`, `add-new-host.md`, `add-new-module.md`
-- `docs/decisions/` (in this repo): ADRs. Check before "fixing" something that
-  looks wrong; it may be intentional.
-- `docs/runbooks/rollback.md`: offline fallback for a bad switch.
+- `projects/dotfiles/workflows.md`, `add-new-host.md`, `add-new-module.md`, `rollback.md`
+- Rationale lives in topic pages' "Why / history": `projects/dotfiles/ci-and-governance`,
+  `entities/renovate`, `entities/deadnix-statix`, `concepts/pr-required-workflow`.
+  Check `projects/dotfiles/index` and the topic page before "fixing" something
+  that looks intentional.
 
 ## Verification
 
@@ -26,13 +26,13 @@ nix build .#nixosConfigurations.<host>.config.system.build.toplevel --dry-run
 nix build .#homeConfigurations.<home>.activationPackage --dry-run
 ```
 
-CI runs only the first four; it builds nothing, so the dry-run builds are on you.
+CI runs only the first four; it builds nothing, so dry-run builds are on you.
 
 ## Authority gate
 
 Before changing anything with no settled answer (package version, option
 values, which modules a host/home imports, hardware settings), confirm an
-existing convention or `docs/decisions/` record covers it. "It happened to be
+existing convention or a vault topic page covers it. "It happened to be
 set this way" is not authority. If unsettled, stop and ask.
 
 ## Stop and ask before
@@ -41,7 +41,8 @@ set this way" is not authority. If unsettled, stop and ask.
 - Deleting or overwriting `hosts/*/hardware-configuration.nix`.
 - Changing the NVIDIA channel in `hosts/desktop/nvidia.nix` (deliberate workaround).
 - Changing shared Renovate/CI behavior (`.renovaterc.json` `extends`,
-  `renovate.yaml` `uses:`) or anything in `docs/decisions/`.
+  `renovate.yaml` `uses:`). Update the vault topic page
+  (`projects/dotfiles/ci-and-governance`) with a dated entry and ask the owner.
 
 ## Definition of done
 
