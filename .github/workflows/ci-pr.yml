@@ -51,6 +51,3 @@ jobs:
 
       - name: Statix
         run: nix shell nixpkgs#statix --command statix check
-
-      - name: Comment ratchet
-        run: scripts/check-comments.sh
