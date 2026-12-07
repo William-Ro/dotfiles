@@ -7,7 +7,6 @@ _: {
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # Force analog stereo profile on the onboard Realtek ALC1220
     wireplumber.extraConfig = {
       "51-onboard-analog-profile" = {
         "monitor.alsa.rules" = [
