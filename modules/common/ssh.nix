@@ -3,30 +3,30 @@ _: {
     enable = true;
     enableDefaultConfig = false;
 
-    matchBlocks = {
+    settings = {
       "*" = {
-        identityFile = "~/.ssh/id_ed25519";
-        identitiesOnly = true;
+        IdentityFile = "~/.ssh/id_ed25519";
+        IdentitiesOnly = true;
       };
       node-01 = {
-        hostname = "192.168.1.50";
-        user = "deishuu";
+        HostName = "192.168.1.50";
+        User = "deishuu";
       };
       node-02 = {
-        hostname = "192.168.1.51";
-        user = "deishuu";
+        HostName = "192.168.1.51";
+        User = "deishuu";
       };
       node-03 = {
-        hostname = "192.168.1.52";
-        user = "deishuu";
+        HostName = "192.168.1.52";
+        User = "deishuu";
       };
       raspberrypi = {
-        hostname = "192.168.1.53";
-        user = "deishuu";
+        HostName = "192.168.1.53";
+        User = "deishuu";
       };
       truenas = {
-        hostname = "192.168.1.42";
-        user = "truenas_admin";
+        HostName = "192.168.1.42";
+        User = "truenas_admin";
       };
     };
   };
