@@ -6,7 +6,6 @@
 }:
 {
   imports = lib.imports [
-    # Common packages
     "common/alacritty"
     "common/fastfetch"
     "common/firefox"
@@ -21,10 +20,8 @@
     "common/starship"
     "common/vscode"
 
-    # gaming
     "gaming"
 
-    # gnome
     "gnome/extensions"
     "gnome/settings"
   ];
@@ -43,7 +40,6 @@
       k9s
       chromium
 
-      # AI
       herdr
       claude-code
       antigravity-cli
@@ -52,7 +48,6 @@
       cursor-cli
     ];
 
-    # the nixpkgs copilot runs as `node .../index.js`, which herdr can't recognize without this hint
     shellAliases.copilot = "HERDR_AGENT=copilot copilot";
   };
 
