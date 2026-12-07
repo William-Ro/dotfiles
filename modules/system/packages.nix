@@ -4,8 +4,6 @@
     git
     curl
     wget
-    libfido2
-    pcsclite
     parted
     exfatprogs
     nvme-cli
