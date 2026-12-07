@@ -1,0 +1,3 @@
+hosts/desktop/hardware-configuration.nix 3
+hosts/laptop/hardware-configuration.nix 3
+.renovaterc.json 2

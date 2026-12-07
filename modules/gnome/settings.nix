@@ -4,7 +4,6 @@
   ...
 }:
 {
-  # Gruvbox GTK theme (https://github.com/jmattheis/gruvbox-dark-gtk)
   gtk.theme = {
     name = "gruvbox-dark";
     package = pkgs.gruvbox-dark-gtk;
@@ -26,7 +25,6 @@
       num-workspaces = 9;
     };
 
-    # Keyboard Settings
     "org/gnome/desktop/wm/keybindings" = {
       activate-window-menu = [ ];
       close = [ "<Alt>q" ];
@@ -52,7 +50,6 @@
       maximize = [ "<Alt>Up" ];
       unmaximize = [ "<Alt>Down" ];
 
-      # Disabled default keybinds
       begin-move = [ ];
       begin-resize = [ ];
       cycle-group = [ ];
@@ -85,7 +82,6 @@
       toggle-overview = [ "<Alt>space" ];
       show-screenshot-ui = [ "<Alt><Shift>s" ];
 
-      # Disabled default keybinds
       switch-to-application-1 = [ ];
       switch-to-application-2 = [ ];
       switch-to-application-3 = [ ];

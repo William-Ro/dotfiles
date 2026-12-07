@@ -24,14 +24,11 @@
 
       log-lines = lib.mkDefault 25;
 
-      # Avoid disk full issues
       max-free = lib.mkDefault (3000 * 1024 * 1024);
       min-free = lib.mkDefault (512 * 1024 * 1024);
 
-      # Avoid copying unnecessary stuff over SSH
       builders-use-substitutes = true;
 
-      # Fallback quickly if substituters are not available.
       connect-timeout = lib.mkDefault 5;
 
       warn-dirty = false;
