@@ -12,7 +12,6 @@
     "system/packages"
     "system/locale"
     "system/audio"
-    "system/airplay"
     "system/virtualisation"
     "gaming/steam"
     "gnome"
