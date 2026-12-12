@@ -5,7 +5,6 @@ inputs@{
 }:
 systems:
 let
-  # system agnostic lib with custom extensions
   lib = nixpkgs.lib.extend (import ./lib.nix inputs);
 
   inherit (lib) foldl recursiveUpdate mapAttrsToList;

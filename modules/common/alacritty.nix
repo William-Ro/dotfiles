@@ -23,7 +23,6 @@
         };
       };
 
-      # Gruvbox Dark (https://github.com/morhetz/gruvbox)
       colors = {
         primary = {
           background = "#282828";
