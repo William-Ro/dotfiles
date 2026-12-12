@@ -12,7 +12,6 @@
     desktopManager.gnome.enable = true;
   };
 
-  # Exclude default GNOME apps we don't need
   environment.gnome.excludePackages = with pkgs; [
     epiphany
     gnome-tour
