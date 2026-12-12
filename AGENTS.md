@@ -5,14 +5,18 @@ to `main` changes nothing live: the owner applies with `os <host>` / `hm <home>`
 
 ## Where knowledge lives
 
-Project knowledge is in the Obsidian vault (read `SCHEMA.md` there first):
+The Obsidian vault is the source of truth. Start every session by reading
+`SCHEMA` (rules), `ME` (owner), `index`, `brief` (the current-facts digest) and
+the last ~30 lines of `log`.
 
-- `projects/dotfiles/index.md` (entry), `architecture.md`, `bootstrap-generator.md`
-- `projects/dotfiles/workflows.md`, `add-new-host.md`, `add-new-module.md`, `rollback.md`
-- Rationale lives in topic pages' "Why / history": `projects/dotfiles/ci-and-governance`,
-  `entities/renovate`, `entities/deadnix-statix`, `concepts/pr-required-workflow`.
-  Check `projects/dotfiles/index` and the topic page before "fixing" something
-  that looks intentional.
+- Dotfiles entry point: `wiki/dotfiles` (the hub lists every dotfiles page),
+  then `wiki/dotfiles-architecture`, `wiki/bootstrap-generator`,
+  `wiki/dotfiles-workflows`, `wiki/add-new-host`, `wiki/add-new-module`,
+  `wiki/dotfiles-rollback`.
+- Rationale lives in topic pages' "Why / history":
+  `wiki/dotfiles-ci-and-governance`, `wiki/renovate`, `wiki/deadnix-statix`,
+  `wiki/pr-required-workflow`. Check the hub and the topic page before "fixing"
+  something that looks intentional.
 
 Do not edit vault wiki pages. Hand off via vault-handoff to raw/inbox/ only.
 
@@ -47,7 +51,7 @@ set this way" is not authority. If unsettled, stop and ask.
 - Changing the NVIDIA channel in `hosts/desktop/nvidia.nix` (deliberate workaround).
 - Changing shared Renovate/CI behavior (`.renovaterc.json` `extends`,
   `renovate.yaml` `uses:`). Update the vault topic page
-  (`projects/dotfiles/ci-and-governance`) with a dated entry and ask the owner.
+  (`wiki/dotfiles-ci-and-governance`) with a dated entry and ask the owner.
 
 ## Definition of done
 
