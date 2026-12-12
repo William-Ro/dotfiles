@@ -48,6 +48,7 @@
       codex
       github-copilot-cli
       cursor-cli
+      opencode
     ];
 
     # the nixpkgs copilot runs as `node .../index.js`, which herdr can't recognize without this hint
