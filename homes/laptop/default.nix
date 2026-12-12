@@ -46,6 +46,7 @@
       codex
       github-copilot-cli
       cursor-cli
+      opencode
     ];
 
     shellAliases.copilot = "HERDR_AGENT=copilot copilot";
