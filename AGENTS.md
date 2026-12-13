@@ -6,8 +6,8 @@ to `main` changes nothing live: the owner applies with `os <host>` / `hm <home>`
 ## Where knowledge lives
 
 The Obsidian vault is the source of truth. Start every session by reading
-`SCHEMA` (rules), `ME` (owner), `index`, `brief` (the current-facts digest) and
-the last ~30 lines of `log`.
+`SCHEMA` (rules), `ME` (owner), `index` and `brief` (the current-facts digest);
+the vault's own design and conventions are in `vault-design`.
 
 - Dotfiles entry point: `wiki/dotfiles` (the hub lists every dotfiles page),
   then `wiki/dotfiles-architecture`, `wiki/bootstrap-generator`,
