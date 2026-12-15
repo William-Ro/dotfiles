@@ -38,6 +38,7 @@
       fluxcd-operator
       k9s
       chromium
+      rustdesk
 
       herdr
       claude-code
