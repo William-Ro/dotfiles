@@ -12,6 +12,7 @@
     "common/git"
     "common/home"
     "common/lazygit"
+    "common/octarine"
     "common/ssh"
     "common/discord"
     "common/easyeffects"
