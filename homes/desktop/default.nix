@@ -12,7 +12,6 @@
     "common/git"
     "common/home"
     "common/lazygit"
-    "common/octarine"
     "common/ssh"
     "common/discord"
     "common/easyeffects"
@@ -31,7 +30,6 @@
     packages = with pkgs; [
       spotify
       obsidian
-      silverbullet
       gh
       kubectl
       helmfile
