@@ -9,14 +9,17 @@ The Obsidian vault is the source of truth. Start every session by reading
 `SCHEMA` (rules), `ME` (owner), `index` and `brief` (the current-facts digest);
 the vault's own design and conventions are in `vault-design`.
 
-- Dotfiles entry point: `wiki/dotfiles` (the hub lists every dotfiles page),
-  then `wiki/dotfiles-architecture`, `wiki/bootstrap-generator`,
-  `wiki/dotfiles-workflows`, `wiki/add-new-host`, `wiki/add-new-module`,
-  `wiki/dotfiles-rollback`.
+- Dotfiles entry point: `wiki/dotfiles/dotfiles` (the hub lists every dotfiles
+  page), then `wiki/dotfiles/dotfiles-architecture`,
+  `wiki/dotfiles/bootstrap-generator`, `wiki/dotfiles/dotfiles-workflows`,
+  `wiki/dotfiles/add-new-host`, `wiki/dotfiles/add-new-module`,
+  `wiki/dotfiles/dotfiles-rollback`.
 - Rationale lives in topic pages' "Why / history":
-  `wiki/dotfiles-ci-and-governance`, `wiki/renovate`, `wiki/deadnix-statix`,
-  `wiki/pr-required-workflow`. Check the hub and the topic page before "fixing"
-  something that looks intentional.
+  `wiki/dotfiles/dotfiles-ci-and-governance`, `wiki/general/renovate`,
+  `wiki/dotfiles/deadnix-statix`, `wiki/general/pr-required-workflow`. Check the
+  hub and the topic page before "fixing" something that looks intentional.
+- Wiki pages live in `wiki/<project>/` (`homelab`, `dotfiles`, `general`,
+  `vault`); search with `folder='wiki/dotfiles'` when the project is known.
 
 Do not edit vault wiki pages. Hand off via vault-handoff to raw/inbox/ only.
 
@@ -50,8 +53,8 @@ set this way" is not authority. If unsettled, stop and ask.
 - Deleting or overwriting `hosts/*/hardware-configuration.nix`.
 - Changing the NVIDIA channel in `hosts/desktop/nvidia.nix` (deliberate workaround).
 - Changing shared Renovate/CI behavior (`.renovaterc.json` `extends`,
-  `renovate.yaml` `uses:`). Update the vault topic page
-  (`wiki/dotfiles-ci-and-governance`) with a dated entry and ask the owner.
+  `renovate.yaml` `uses:`). Hand off a dated entry for the vault topic page
+  (`wiki/dotfiles/dotfiles-ci-and-governance`) via vault-handoff and ask the owner.
 
 ## Definition of done
 
