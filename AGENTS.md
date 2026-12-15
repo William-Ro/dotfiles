@@ -1,27 +1,23 @@
 # Agent Instructions
 
-Personal Nix flake (NixOS + home-manager for `desktop` and `laptop`). Merging
-to `main` changes nothing live: the owner applies with `os <host>` / `hm <home>`.
+Personal Nix flake (NixOS and home-manager for `desktop` and `laptop`). Merging to `main` changes nothing live. The owner applies with `os <host>` / `hm <home>`.
 
-## Where knowledge lives
+## Vault
 
-The Obsidian vault is the source of truth. Start every session by reading
-`SCHEMA` (rules), `ME` (owner), `index` and `brief` (the current-facts digest);
-the vault's own design and conventions are in `vault-design`.
+The Obsidian vault is the source of truth. Read `brief` first. Everything else on demand.
 
-- Dotfiles entry point: `wiki/dotfiles/dotfiles` (the hub lists every dotfiles
-  page), then `wiki/dotfiles/dotfiles-architecture`,
-  `wiki/dotfiles/bootstrap-generator`, `wiki/dotfiles/dotfiles-workflows`,
-  `wiki/dotfiles/add-new-host`, `wiki/dotfiles/add-new-module`,
-  `wiki/dotfiles/dotfiles-rollback`.
-- Rationale lives in topic pages' "Why / history":
-  `wiki/dotfiles/dotfiles-ci-and-governance`, `wiki/general/renovate`,
-  `wiki/dotfiles/deadnix-statix`, `wiki/general/pr-required-workflow`. Check the
-  hub and the topic page before "fixing" something that looks intentional.
-- Wiki pages live in `wiki/<project>/` (`homelab`, `dotfiles`, `general`,
-  `vault`); search with `folder='wiki/dotfiles'` when the project is known.
+- Open a page by slug: `list_notes` (name filter) gives its path. Take the one ending in `/<slug>`, then `read_note`. Unsure of the slug → search `folder='wiki/dotfiles'`.
+- Browsing → the hub `wiki/dotfiles/dotfiles` lists every page.
+- Stack overview → `dotfiles-architecture`.
+- New host → `add-new-host`. New module → `add-new-module`.
+- Bootstrap generator → `bootstrap-generator`.
+- Day-to-day workflows → `dotfiles-workflows`.
+- Rollback → `dotfiles-rollback`.
+- CI, Renovate, PR rules → `dotfiles-ci-and-governance`, `renovate`, `pr-required-workflow`.
+- deadnix or statix findings → `deadnix-statix`.
+- Something looks wrong but may be intentional → read that page's "Why / history" before "fixing" it.
 
-Do not edit vault wiki pages. Hand off via vault-handoff to raw/inbox/ only.
+Read `SCHEMA` and `ME` only when you write to the vault. Never edit wiki pages. Hand off with `vault-handoff` to `raw/inbox/`.
 
 ## Verification
 
@@ -35,28 +31,26 @@ nix build .#nixosConfigurations.<host>.config.system.build.toplevel --dry-run
 nix build .#homeConfigurations.<home>.activationPackage --dry-run
 ```
 
-CI runs only the first four; it builds nothing, so dry-run builds are on you.
+CI runs only the first four. It builds nothing, so dry-run builds are on you.
 
-Do not add code comments: put rationale in the vault topic page's "Why / history".
-Fix root causes, not workarounds.
+## Rules
+
+- No code comments. Rationale goes in the vault's "Why / history", by handoff.
+- Fix root causes, not workarounds.
 
 ## Authority gate
 
-Before changing anything with no settled answer (package version, option
-values, which modules a host/home imports, hardware settings), confirm an
-existing convention or a vault topic page covers it. "It happened to be
-set this way" is not authority. If unsettled, stop and ask.
+Changing anything with no settled answer → confirm an existing convention or a vault page covers it. "It happened to be set this way" is not authority. Otherwise stop and ask.
 
-## Stop and ask before
+That covers package versions, option values, which modules a host or home imports, and hardware settings.
 
-- Changing `system.stateVersion` / `home.stateVersion`.
+## Stop and ask
+
+- Changing `system.stateVersion` or `home.stateVersion`.
 - Deleting or overwriting `hosts/*/hardware-configuration.nix`.
-- Changing the NVIDIA channel in `hosts/desktop/nvidia.nix` (deliberate workaround).
-- Changing shared Renovate/CI behavior (`.renovaterc.json` `extends`,
-  `renovate.yaml` `uses:`). Hand off a dated entry for the vault topic page
-  (`wiki/dotfiles/dotfiles-ci-and-governance`) via vault-handoff and ask the owner.
+- Changing the NVIDIA channel in `hosts/desktop/nvidia.nix`. It is a deliberate workaround.
+- Changing shared Renovate or CI behavior (`.renovaterc.json` `extends`, `renovate.yaml` `uses:`). Hand off a dated entry for `dotfiles-ci-and-governance` and ask the owner.
 
-## Definition of done
+## Done
 
-`nixfmt --check`, `nix flake check --no-build`, `deadnix` and `statix` pass
-locally, and the affected host/home dry-run build succeeds.
+`nixfmt --check`, `nix flake check --no-build`, `deadnix` and `statix` pass locally, and the affected host or home dry-run build succeeds.
