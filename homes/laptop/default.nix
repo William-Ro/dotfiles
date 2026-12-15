@@ -31,6 +31,7 @@
     packages = with pkgs; [
       spotify
       obsidian
+      silverbullet
       feishin
       gh
       kubectl
