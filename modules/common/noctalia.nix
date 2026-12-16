@@ -8,12 +8,12 @@
       theme = {
         mode = "dark";
         source = "builtin";
-        builtin = "Gruvbox";
+        builtin = config.theme;
       };
 
       wallpaper = {
         enabled = true;
-        default.path = "${config.home_path}/Pictures/Wallpapers/wallpaper.jpg";
+        default.path = config.wallpaper;
       };
 
       idle.behavior = {
