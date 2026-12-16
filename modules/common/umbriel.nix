@@ -7,10 +7,19 @@
     package = null;
     settings = {
       include.files = [ "${pkgs.umbriel}/share/umbriel/config.toml" ];
-      general.autostart = [ "noctalia" ];
-      keybinds."Mod+Return" = {
-        action = "spawn alacritty";
-        repeat = false;
+      general = {
+        mod_key = "Alt";
+        autostart = [ "noctalia" ];
+      };
+      keybinds = {
+        "Mod+Return" = {
+          action = "spawn alacritty";
+          repeat = false;
+        };
+        "Mod+Shift+S" = "spawn noctalia msg screenshot-region";
+        "Mod+Shift+L" = "spawn noctalia msg session lock";
+        "Mod+V" = "spawn noctalia msg panel-toggle clipboard";
+        "Mod+S" = "spawn noctalia msg panel-toggle control-center";
       };
     };
   };
