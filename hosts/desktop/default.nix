@@ -14,7 +14,7 @@
     "system/audio"
     "system/virtualisation"
     "gaming/steam"
-    "gnome"
+    "system/desktop"
   ];
 
   boot = {
