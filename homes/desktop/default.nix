@@ -12,6 +12,7 @@
     "common/git"
     "common/home"
     "common/lazygit"
+    "common/luciole"
     "common/noctalia"
     "common/ssh"
     "common/discord"
@@ -37,7 +38,6 @@
       fluxcd-operator
       k9s
       talosctl
-      luciole
       chromium
       rustdesk
 
