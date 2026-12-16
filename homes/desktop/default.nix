@@ -64,5 +64,5 @@
 
   programs.umbriel.settings.output.DP-3.workspaces = 9;
 
-  home.stateVersion = "24.05";
+  home.stateVersion = "26.11";
 }
