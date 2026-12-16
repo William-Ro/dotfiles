@@ -22,8 +22,12 @@
 
     "gaming"
 
-    "gnome/extensions"
-    "gnome/settings"
+    "niri/settings"
+    "niri/waybar"
+    "niri/fuzzel"
+    "niri/mako"
+    "niri/lock"
+    "niri/apps"
   ];
 
   home = {

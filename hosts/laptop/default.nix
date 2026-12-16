@@ -13,7 +13,7 @@
     "system/audio"
     "system/virtualisation"
     "gaming/steam"
-    "gnome"
+    "niri"
   ];
 
   boot = {
