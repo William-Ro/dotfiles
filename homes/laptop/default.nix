@@ -61,5 +61,7 @@
     };
   };
 
+  programs.umbriel.settings.output.eDP-1.workspaces = 9;
+
   home.stateVersion = "24.05";
 }
