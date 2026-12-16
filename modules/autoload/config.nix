@@ -11,6 +11,8 @@ with lib;
     git_usermail = mkOption { type = types.str; };
     home_path = mkOption { type = types.str; };
     font = mkOption { type = types.str; };
+    theme = mkOption { type = types.str; };
+    wallpaper = mkOption { type = types.str; };
   };
 
   config = {
@@ -20,5 +22,7 @@ with lib;
 
     home_path = lib.mkDefault "/home/${config.username}";
     font = "JetBrainsMono Nerd Font";
+    theme = "Gruvbox";
+    wallpaper = "${config.home_path}/Pictures/Wallpapers/wallpaper.jpg";
   };
 }
