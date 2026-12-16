@@ -15,7 +15,7 @@
     "common/luciole"
     "common/noctalia"
     "common/ssh"
-    "common/discord"
+    "common/equibop"
     "common/easyeffects"
     "common/vscode"
     "common/yazi"
