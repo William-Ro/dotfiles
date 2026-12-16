@@ -10,7 +10,6 @@
     "common/fastfetch"
     "common/firefox"
     "common/git"
-    "common/gtk"
     "common/home"
     "common/lazygit"
     "common/noctalia"
@@ -60,7 +59,6 @@
       name = "${config.font}";
       size = 11;
     };
-    gtk4.theme = config.gtk.theme;
   };
 
   home.stateVersion = "24.05";
