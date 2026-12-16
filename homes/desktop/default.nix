@@ -12,6 +12,8 @@
     "common/git"
     "common/home"
     "common/lazygit"
+    "common/luciole"
+    "common/noctalia"
     "common/ssh"
     "common/discord"
     "common/easyeffects"
@@ -19,11 +21,9 @@
     "common/yazi"
     "common/zsh"
     "common/starship"
+    "common/umbriel"
 
     "gaming"
-
-    "gnome/extensions"
-    "gnome/settings"
   ];
 
   home = {
@@ -59,7 +59,6 @@
       name = "${config.font}";
       size = 11;
     };
-    gtk4.theme = config.gtk.theme;
   };
 
   home.stateVersion = "24.05";
