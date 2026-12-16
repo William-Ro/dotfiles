@@ -10,8 +10,10 @@
     "common/fastfetch"
     "common/firefox"
     "common/git"
+    "common/gtk"
     "common/home"
     "common/lazygit"
+    "common/noctalia"
     "common/ssh"
     "common/discord"
     "common/easyeffects"
@@ -19,11 +21,9 @@
     "common/yazi"
     "common/zsh"
     "common/starship"
+    "common/umbriel"
 
     "gaming"
-
-    "gnome/extensions"
-    "gnome/settings"
   ];
 
   home = {
@@ -38,6 +38,7 @@
       fluxcd-operator
       k9s
       talosctl
+      luciole
       chromium
       rustdesk
 
