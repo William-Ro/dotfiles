@@ -37,6 +37,7 @@
       fluxcd
       fluxcd-operator
       k9s
+      talosctl
       chromium
       rustdesk
 
