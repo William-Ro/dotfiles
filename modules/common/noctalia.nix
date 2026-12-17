@@ -74,7 +74,7 @@ let
       box_width = 120.0 * clockScale;
       box_height = 40.0 * clockScale;
       settings = {
-        format = "{:%H:%M}";
+        format = "{:%-I:%M}";
         background = false;
       };
     };
