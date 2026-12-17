@@ -1,32 +1,19 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   inherit (config.palette) terminal;
+
+  ansi =
+    prefix: colors:
+    lib.mapAttrs' (
+      name: value: lib.nameValuePair (prefix + (if name == "magenta" then "purple" else name)) value
+    ) colors;
 in
 {
   programs.starship = {
     enable = true;
     settings = {
       palette = config.palette.name;
-      palettes.${config.palette.name} = {
-        inherit (terminal.normal)
-          black
-          red
-          green
-          yellow
-          blue
-          cyan
-          white
-          ;
-        purple = terminal.normal.magenta;
-        bright-black = terminal.bright.black;
-        bright-red = terminal.bright.red;
-        bright-green = terminal.bright.green;
-        bright-yellow = terminal.bright.yellow;
-        bright-blue = terminal.bright.blue;
-        bright-purple = terminal.bright.magenta;
-        bright-cyan = terminal.bright.cyan;
-        bright-white = terminal.bright.white;
-      };
+      palettes.${config.palette.name} = ansi "" terminal.normal // ansi "bright-" terminal.bright;
       line_break.disabled = true;
       aws.symbol = " ";
       buf.symbol = " ";
