@@ -107,10 +107,6 @@ let
       action = "window-toggle-fullscreen";
       repeat = false;
     };
-    "Mod+Alt+F" = {
-      action = "window-toggle-windowed-fullscreen";
-      repeat = false;
-    };
     "Mod+R" = "window-cycle-primary-extent";
     "Mod+Shift+R" = "window-cycle-primary-extent-back";
     "Mod+Minus" = "window-modify-primary-extent -0.02";
@@ -125,8 +121,6 @@ let
       action = "column-toggle-tabbed";
       repeat = false;
     };
-    "Mod+Alt+Right" = "column-focus-tab-next";
-    "Mod+Alt+Left" = "column-focus-tab-previous";
   };
   scratchpad = {
     "Mod+Shift+Space" = {
