@@ -62,27 +62,5 @@
     };
   };
 
-  programs.umbriel.settings.output.eDP-1.workspaces = 9;
-
-  programs.noctalia.settings.lockscreen_widgets = {
-    enabled = true;
-    widget = {
-      "lockscreen-login-box@eDP-1" = {
-        type = "login_box";
-        output = "eDP-1";
-        settings.layout = "compact";
-      };
-      clock_main = {
-        type = "clock";
-        output = "eDP-1";
-        cx = 960.0;
-        cy = 380.0;
-        box_width = 480.0;
-        box_height = 160.0;
-        settings.format = "{:%H:%M}";
-      };
-    };
-  };
-
   home.stateVersion = "26.11";
 }

@@ -62,27 +62,5 @@
     };
   };
 
-  programs.umbriel.settings.output.DP-3.workspaces = 9;
-
-  programs.noctalia.settings.lockscreen_widgets = {
-    enabled = true;
-    widget = {
-      "lockscreen-login-box@DP-3" = {
-        type = "login_box";
-        output = "DP-3";
-        settings.layout = "compact";
-      };
-      clock_main = {
-        type = "clock";
-        output = "DP-3";
-        cx = 1280.0;
-        cy = 520.0;
-        box_width = 480.0;
-        box_height = 160.0;
-        settings.format = "{:%H:%M}";
-      };
-    };
-  };
-
   home.stateVersion = "26.11";
 }
