@@ -44,6 +44,9 @@ let
     };
   };
 
+  clockScale = 4.0;
+  loginY = size: size.height / 2.0 + 60.0;
+
   lockscreen_widgets = {
     enabled = true;
     widget = lib.concatMapAttrs (output: size: {
@@ -51,7 +54,7 @@ let
         type = "login_box";
         inherit output;
         cx = size.width / 2.0;
-        cy = size.height / 2.0 + 60.0;
+        cy = loginY size;
         settings = {
           layout = "compact";
           show_unlock_hint = false;
@@ -62,8 +65,8 @@ let
         type = "clock";
         inherit output;
         cx = size.width / 2.0;
-        cy = size.height / 2.0 - 80.0;
-        scale = 2.5;
+        cy = loginY size - (55.0 + 18.0 * clockScale);
+        scale = clockScale;
         settings = {
           format = "{:%H:%M}";
           background = false;
