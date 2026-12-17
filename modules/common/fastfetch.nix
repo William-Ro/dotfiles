@@ -1,4 +1,23 @@
-_: {
+{ config, ... }:
+let
+  inherit (config.palette.terminal) normal;
+
+  box = format: {
+    type = "custom";
+    outputColor = normal.blue;
+    inherit format;
+  };
+
+  row = color: type: key: {
+    inherit type key;
+    keyColor = color;
+  };
+
+  system = row normal.green;
+  hardware = row normal.blue;
+  software = row normal.yellow;
+in
+{
   programs.fastfetch = {
     enable = true;
 
@@ -9,107 +28,42 @@ _: {
 
       display = {
         color = {
-          keys = "green";
-          title = "blue";
+          keys = normal.green;
+          title = normal.blue;
         };
         percent.type = 9;
         separator = " 󰁔 ";
       };
 
       modules = [
-        {
-          type = "custom";
-          outputColor = "blue";
-          format = "┌──────────── OS Information ────────────┐";
-        }
-        {
-          type = "title";
-          key = " ╭─ ";
-          keyColor = "green";
-          color = {
-            user = "green";
-            host = "green";
-          };
-        }
-        {
-          type = "os";
-          key = " ├─ ";
-          keyColor = "green";
-        }
-        {
-          type = "kernel";
-          key = " ├─ ";
-          keyColor = "green";
-        }
-        {
-          type = "packages";
-          key = " ├─ ";
-          keyColor = "green";
-        }
-        {
-          type = "font";
-          key = " ├─ 󰌵";
-          keyColor = "green";
-        }
-        {
-          type = "shell";
-          key = " ╰─  ";
-          keyColor = "green";
-        }
+        (box "┌──────────── OS Information ────────────┐")
+        (
+          system "title" " ╭─ "
+          // {
+            color = {
+              user = normal.green;
+              host = normal.green;
+            };
+          }
+        )
+        (system "os" " ├─ ")
+        (system "kernel" " ├─ ")
+        (system "packages" " ├─ ")
+        (system "font" " ├─ 󰌵")
+        (system "shell" " ╰─  ")
 
-        {
-          type = "custom";
-          outputColor = "blue";
-          format = "├───────── Hardware Information ─────────┤";
-        }
-        {
-          type = "display";
-          key = " ╭─ 󰍹 ";
-          keyColor = "blue";
-          compactType = "original-with-refresh-rate";
-        }
-        {
-          type = "cpu";
-          key = " ├─ 󰍛 ";
-          keyColor = "blue";
-        }
-        {
-          type = "gpu";
-          key = " ├─  ";
-          keyColor = "blue";
-        }
-        {
-          type = "disk";
-          key = " ├─ 󱛟 ";
-          keyColor = "blue";
-        }
-        {
-          type = "memory";
-          key = " ╰─  ";
-          keyColor = "blue";
-        }
+        (box "├───────── Hardware Information ─────────┤")
+        (hardware "display" " ╭─ 󰍹 " // { compactType = "original-with-refresh-rate"; })
+        (hardware "cpu" " ├─ 󰍛 ")
+        (hardware "gpu" " ├─  ")
+        (hardware "disk" " ├─ 󱛟 ")
+        (hardware "memory" " ╰─  ")
 
-        {
-          type = "custom";
-          outputColor = "blue";
-          format = "├───────── Software Information ─────────┤";
-        }
-        {
-          type = "wm";
-          key = " ╭─  ";
-          keyColor = "yellow";
-        }
-        {
-          type = "terminal";
-          key = " ╰─  ";
-          keyColor = "yellow";
-        }
+        (box "├───────── Software Information ─────────┤")
+        (software "wm" " ╭─  ")
+        (software "terminal" " ╰─  ")
 
-        {
-          type = "custom";
-          outputColor = "blue";
-          format = "└────────────────────────────────────────┘";
-        }
+        (box "└────────────────────────────────────────┘")
         {
           type = "custom";
           format = "   {#39}   {#34}    {#36}    {#35}    {#34}    {#33}    {#32}    {#31} ";
