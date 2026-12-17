@@ -15,8 +15,6 @@
           y = 12;
         };
         dynamic_padding = true;
-        opacity = 0.9;
-        blur = true;
         dimensions = {
           columns = 100;
           lines = 30;
