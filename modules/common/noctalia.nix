@@ -71,7 +71,8 @@ let
       inherit output;
       cx = size.width / 2.0;
       cy = loginY size - (55.0 + 18.0 * clockScale);
-      scale = clockScale;
+      box_width = 120.0 * clockScale;
+      box_height = 40.0 * clockScale;
       settings = {
         format = "{:%H:%M}";
         background = false;
