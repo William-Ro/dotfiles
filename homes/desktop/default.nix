@@ -19,6 +19,7 @@
     "common/vscode"
     "common/yazi"
     "common/fish"
+    "common/atuin"
     "common/umbriel"
     "common/stylix"
     "common/theme"
