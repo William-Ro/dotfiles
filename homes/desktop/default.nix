@@ -22,6 +22,7 @@
     "common/zsh"
     "common/starship"
     "common/umbriel"
+    "common/theme"
 
     "gaming"
   ];
