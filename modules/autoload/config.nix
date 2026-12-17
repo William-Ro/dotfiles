@@ -23,7 +23,7 @@ with lib;
 
     home_path = lib.mkDefault "/home/${config.username}";
     font = "JetBrainsMono Nerd Font";
-    scheme = "${pkgs.base16-schemes}/share/themes/kanagawa.yaml";
+    scheme = "${pkgs.base16-schemes}/share/themes/caroline.yaml";
     wallpaper = "${config.home_path}/Pictures/Wallpapers/wallpaper.jpg";
   };
 }
