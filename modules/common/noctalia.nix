@@ -1,12 +1,14 @@
 { config, ... }:
 let
+  scale = 1.05;
+
   bar = {
     order = [ "default" ];
     default = {
       position = "top";
       margin_ends = 0;
-      thickness = 35;
-      scale = 1.05;
+      thickness = builtins.floor (34 * scale);
+      inherit scale;
       widget_spacing = 10;
       start = [ "workspaces" ];
       center = [
@@ -34,7 +36,7 @@ let
     workspaces = {
       show_labels = false;
       hide_when_empty = true;
-      scale = 0.9;
+      pill_scale = 0.875;
     };
     network.show_label = false;
     volume.show_label = false;
