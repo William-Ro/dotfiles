@@ -211,6 +211,9 @@ in
         ;
       window_rule = windowRules;
       layer_rule = layerRules;
+      output = lib.genAttrs [ "DP-3" "eDP-1" ] (_: {
+        workspaces = 9;
+      });
       keybinds =
         applications
         // panels
