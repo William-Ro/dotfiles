@@ -52,7 +52,11 @@ let
         inherit output;
         cx = size.width / 2.0;
         cy = size.height / 2.0 + 60.0;
-        settings.layout = "compact";
+        settings = {
+          layout = "compact";
+          show_unlock_hint = false;
+          background_opacity = 0.0;
+        };
       };
       "clock@${output}" = {
         type = "clock";
