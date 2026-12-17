@@ -8,5 +8,7 @@
     enableReleaseChecks = false;
     base16Scheme = config.scheme;
     polarity = "dark";
+
+    targets.gtk.enable = true;
   };
 }

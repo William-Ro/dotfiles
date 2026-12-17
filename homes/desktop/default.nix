@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   pkgs,
   ...
@@ -44,14 +43,6 @@
       chromium
       cursor-cli
     ];
-  };
-
-  gtk = {
-    enable = true;
-    font = {
-      name = "${config.font}";
-      size = 11;
-    };
   };
 
   home.stateVersion = "26.11";

@@ -23,11 +23,15 @@
         name = config.font;
         package = pkgs.nerd-fonts.jetbrains-mono;
       };
-      sizes.terminal = 22;
+      sizes = {
+        applications = 11;
+        terminal = 22;
+      };
     };
 
     targets = {
       alacritty.enable = true;
+      gtk.enable = true;
       lazygit.enable = true;
       noctalia.enable = true;
       starship.enable = true;
