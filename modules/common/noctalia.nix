@@ -5,6 +5,10 @@ let
     default = {
       position = "top";
       margin_ends = 0;
+      thickness = 35;
+      scale = 1.05;
+      widget_spacing = 10;
+      font_family = "JetBrainsMono NF";
       start = [ "workspaces" ];
       center = [
         "weather"
@@ -28,7 +32,11 @@ let
       type = "text";
       text = "|";
     };
-    workspaces.show_labels = false;
+    workspaces = {
+      show_labels = false;
+      hide_when_empty = true;
+      scale = 0.9;
+    };
     network.show_label = false;
     volume.show_label = false;
     clock.format = "{:%b %d  %-I:%M %p}";
