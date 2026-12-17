@@ -1,6 +1,20 @@
 { config, ... }:
 let
   inherit (config) palette;
+
+  accent = {
+    fg = palette.on_primary;
+    bg = palette.primary;
+  };
+  danger = {
+    fg = palette.on_error;
+    bg = palette.error;
+  };
+  raised = fg: {
+    inherit fg;
+    bg = palette.surface_container;
+  };
+  bold = style: style // { bold = true; };
 in
 {
   programs.yazi = {
@@ -11,57 +25,23 @@ in
         cwd.fg = palette.primary;
         border_style.fg = palette.outline_variant;
         count_copied = {
-          fg = palette.on_primary;
+          inherit (accent) fg;
           bg = palette.terminal.normal.green;
         };
-        count_cut = {
-          fg = palette.on_error;
-          bg = palette.error;
-        };
-        count_selected = {
-          fg = palette.on_primary;
-          bg = palette.primary;
-        };
+        count_cut = danger;
+        count_selected = accent;
       };
       tabs = {
-        active = {
-          fg = palette.on_primary;
-          bg = palette.primary;
-          bold = true;
-        };
-        inactive = {
-          fg = palette.on_surface;
-          bg = palette.surface_container;
-        };
+        active = bold accent;
+        inactive = raised palette.on_surface;
       };
       mode = {
-        normal_main = {
-          fg = palette.on_primary;
-          bg = palette.primary;
-          bold = true;
-        };
-        normal_alt = {
-          fg = palette.primary;
-          bg = palette.surface_container;
-        };
-        select_main = {
-          fg = palette.on_error;
-          bg = palette.error;
-          bold = true;
-        };
-        select_alt = {
-          fg = palette.error;
-          bg = palette.surface_container;
-        };
-        unset_main = {
-          fg = palette.on_error;
-          bg = palette.error;
-          bold = true;
-        };
-        unset_alt = {
-          fg = palette.error;
-          bg = palette.surface_container;
-        };
+        normal_main = bold accent;
+        normal_alt = raised palette.primary;
+        select_main = bold danger;
+        select_alt = raised palette.error;
+        unset_main = bold danger;
+        unset_alt = raised palette.error;
       };
       which = {
         border.fg = palette.primary;
