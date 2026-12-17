@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   pkgs,
   ...
@@ -53,14 +52,6 @@
     ];
 
     shellAliases.copilot = "HERDR_AGENT=copilot copilot";
-  };
-
-  gtk = {
-    enable = true;
-    font = {
-      name = "${config.font}";
-      size = 11;
-    };
   };
 
   home.stateVersion = "26.11";
