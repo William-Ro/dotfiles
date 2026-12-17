@@ -4,6 +4,7 @@ let
     order = [ "default" ];
     default = {
       position = "top";
+      margin_ends = 0;
       start = [ "workspaces" ];
       center = [
         "weather"
@@ -16,6 +17,7 @@ let
         "battery"
         "network"
         "volume"
+        "control-center"
         "session"
       ];
     };
@@ -26,6 +28,9 @@ let
       type = "text";
       text = "|";
     };
+    workspaces.show_labels = false;
+    network.show_label = false;
+    volume.show_label = false;
     clock.format = "{:%b %d  %-I:%M %p}";
     weather = {
       show_temperature = true;
