@@ -37,8 +37,6 @@
 
   services = {
     printing.enable = true;
-    gvfs.enable = true;
-    flatpak.enable = true;
     twingate.enable = true;
   };
 

@@ -38,8 +38,6 @@
 
   services = {
     printing.enable = true;
-    gvfs.enable = true;
-    flatpak.enable = true;
   };
 
   programs = {
