@@ -12,11 +12,7 @@ let
       inherit scale;
       widget_spacing = 10;
       start = [ "workspaces" ];
-      center = [
-        "weather"
-        "separator"
-        "clock"
-      ];
+      center = [ "clock" ];
       end = [
         "tray"
         "notifications"
@@ -30,10 +26,6 @@ let
   };
 
   widget = {
-    separator = {
-      type = "text";
-      text = "|";
-    };
     workspaces = {
       show_labels = false;
       hide_when_empty = true;
@@ -42,10 +34,6 @@ let
     network.show_label = false;
     volume.show_label = false;
     clock.format = "{:%b %d  %-I:%M %p}";
-    weather = {
-      show_temperature = true;
-      show_condition = false;
-    };
   };
 
   location.auto_locate = true;
