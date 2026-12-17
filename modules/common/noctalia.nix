@@ -49,31 +49,35 @@ let
 
   lockscreen_widgets = {
     enabled = true;
-    widget = lib.concatMapAttrs (output: size: {
-      "lockscreen-login-box@${output}" = {
-        type = "login_box";
-        inherit output;
-        cx = size.width / 2.0;
-        cy = loginY size;
-        settings = {
-          layout = "compact";
-          show_unlock_hint = false;
-          background_opacity = 0.0;
-        };
-      };
-      "clock@${output}" = {
-        type = "clock";
-        inherit output;
-        cx = size.width / 2.0;
-        cy = loginY size - (55.0 + 18.0 * clockScale);
-        scale = clockScale;
-        settings = {
-          format = "{:%H:%M}";
-          background = false;
-        };
-      };
-    }) monitors;
+    schema_version = 2;
+    widget_order = lib.attrNames lockscreenWidgets;
+    widget = lockscreenWidgets;
   };
+
+  lockscreenWidgets = lib.concatMapAttrs (output: size: {
+    "lockscreen-login-box@${output}" = {
+      type = "login_box";
+      inherit output;
+      cx = size.width / 2.0;
+      cy = loginY size;
+      settings = {
+        layout = "compact";
+        show_unlock_hint = false;
+        background_opacity = 0.0;
+      };
+    };
+    "clock@${output}" = {
+      type = "clock";
+      inherit output;
+      cx = size.width / 2.0;
+      cy = loginY size - (55.0 + 18.0 * clockScale);
+      scale = clockScale;
+      settings = {
+        format = "{:%H:%M}";
+        background = false;
+      };
+    };
+  }) monitors;
 
   location.auto_locate = true;
 
