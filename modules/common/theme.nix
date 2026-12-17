@@ -1,7 +1,12 @@
 { config, pkgs, ... }:
 let
   paletteFile = pkgs.writeText "palette.json" (
-    builtins.toJSON config.programs.noctalia.customPalettes.stylix
+    builtins.toJSON (
+      let
+        palette = config.programs.noctalia.customPalettes.stylix;
+      in
+      palette // { light = palette.dark; }
+    )
   );
 
   templates = "${pkgs.noctalia}/share/noctalia/assets/templates";
