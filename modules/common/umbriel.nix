@@ -100,11 +100,11 @@ let
       repeat = false;
     };
     "Mod+F" = {
-      action = "window-toggle-fullscreen";
+      action = "window-toggle-maximize";
       repeat = false;
     };
     "Mod+Ctrl+F" = {
-      action = "window-toggle-maximize";
+      action = "window-toggle-fullscreen";
       repeat = false;
     };
     "Mod+Alt+F" = {
