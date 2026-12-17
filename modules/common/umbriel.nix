@@ -74,7 +74,6 @@ let
     "Mod+J" = "window-focus-down";
     "Mod+K" = "window-focus-up";
     "Mod+L" = "window-focus-right";
-    "Mod+F1" = "window-focus-next";
     "Mod+Shift+T" = {
       action = "window-focus-switch-floating";
       repeat = false;
@@ -184,12 +183,6 @@ in
           0.667
         ];
         scrolling.default_extent_fraction = 1.0;
-      };
-
-      hot_corners.top_left = {
-        enabled = true;
-        delay_ms = 500;
-        action = "overview-open";
       };
 
       window_rule = [
