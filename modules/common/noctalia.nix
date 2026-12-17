@@ -55,10 +55,7 @@ let
   };
 in
 {
-  xdg.configFile."noctalia/palettes/${config.palette.name}.json".text = builtins.toJSON {
-    version = 2;
-    dark = removeAttrs config.palette [ "name" ];
-  };
+  xdg.configFile."noctalia/palettes/${config.palette.name}.json".source = config.paletteFile;
 
   programs.noctalia = {
     enable = true;
