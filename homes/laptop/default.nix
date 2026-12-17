@@ -34,8 +34,6 @@
     packages = with pkgs; [
       spotify
       obsidian
-      feishin
-      gh
       kubectl
       helmfile
       kubernetes-helm
@@ -44,15 +42,8 @@
       k9s
       talosctl
       chromium
-
-      claude-code
-      antigravity-cli
-      codex
-      github-copilot-cli
       cursor-cli
     ];
-
-    shellAliases.copilot = "HERDR_AGENT=copilot copilot";
   };
 
   gtk = {
