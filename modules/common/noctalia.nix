@@ -32,7 +32,11 @@ let
       type = "text";
       text = "|";
     };
-    workspaces.show_labels = false;
+    workspaces = {
+      show_labels = false;
+      hide_when_empty = true;
+      scale = 0.9;
+    };
     network.show_label = false;
     volume.show_label = false;
     clock.format = "{:%b %d  %-I:%M %p}";
