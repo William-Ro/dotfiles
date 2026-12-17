@@ -22,6 +22,8 @@
     "common/starship"
     "common/umbriel"
     "common/theme"
+    "common/herdr"
+    "common/opencode"
     "common/vscode"
 
     "gaming"
@@ -42,13 +44,11 @@
       talosctl
       chromium
 
-      herdr
       claude-code
       antigravity-cli
       codex
       github-copilot-cli
       cursor-cli
-      opencode
     ];
 
     shellAliases.copilot = "HERDR_AGENT=copilot copilot";
