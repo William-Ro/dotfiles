@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 with lib;
@@ -12,6 +13,7 @@ with lib;
     home_path = mkOption { type = types.str; };
     font = mkOption { type = types.str; };
     wallpaper = mkOption { type = types.str; };
+    scheme = mkOption { type = types.path; };
   };
 
   config = {
@@ -21,6 +23,7 @@ with lib;
 
     home_path = lib.mkDefault "/home/${config.username}";
     font = "JetBrainsMono Nerd Font";
+    scheme = "${pkgs.base16-schemes}/share/themes/kanagawa.yaml";
     wallpaper = "${config.home_path}/Pictures/Wallpapers/wallpaper.jpg";
   };
 }

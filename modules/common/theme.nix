@@ -1,5 +1,9 @@
 { config, pkgs, ... }:
 let
+  paletteFile = pkgs.writeText "palette.json" (
+    builtins.toJSON config.programs.noctalia.customPalettes.stylix
+  );
+
   templates = "${pkgs.noctalia}/share/noctalia/assets/templates";
 
   rendered =
@@ -10,8 +14,8 @@ let
       ''
         export HOME=$TMPDIR
         mkdir -p $out
-        noctalia theme --theme-json ${config.paletteFile} --both -r ${templates}/umbriel/umbriel.toml:$out/umbriel.toml
-        noctalia theme --theme-json ${config.paletteFile} --both -r ${templates}/luciole/colors.toml:$out/luciole.toml
+        noctalia theme --theme-json ${paletteFile} --both -r ${templates}/umbriel/umbriel.toml:$out/umbriel.toml
+        noctalia theme --theme-json ${paletteFile} --both -r ${templates}/luciole/colors.toml:$out/luciole.toml
       '';
 in
 {
