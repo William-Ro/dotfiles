@@ -147,6 +147,98 @@ let
     scrolling.default_extent_fraction = 1.0;
   };
 
+  animation = {
+    enabled = true;
+    duration_ms = 195;
+    curve = "cinematic";
+
+    beziers = {
+      cinematic = [
+        0.16
+        0.84
+        0.24
+        1.0
+      ];
+      window_flow = [
+        0.20
+        0.75
+        0.25
+        1.0
+      ];
+      workspace_flow = [
+        0.20
+        0.80
+        0.24
+        1.0
+      ];
+    };
+
+    springs.apparition = {
+      damping = 0.70;
+      stiffness = 240;
+    };
+
+    windows_in = {
+      enabled = true;
+      curve = "apparition";
+      style = "popin";
+      scale = 0.90;
+    };
+
+    windows_out = {
+      enabled = true;
+      duration_ms = 165;
+      curve = "easeoutcubic";
+      style = "fade";
+    };
+
+    windows_move = {
+      enabled = true;
+      duration_ms = 195;
+      curve = "window_flow";
+    };
+
+    workspaces = {
+      enabled = true;
+      duration_ms = 225;
+      curve = "workspace_flow";
+    };
+
+    overview = {
+      enabled = true;
+      duration_ms = 280;
+      curve = "cinematic";
+      workspace_curve = "workspace_flow";
+    };
+
+    scratchpad = {
+      enabled = true;
+      duration_ms = 215;
+      curve = "easeinoutcubic";
+      dim = 0.42;
+      blur = false;
+    };
+
+    border = {
+      enabled = false;
+      duration_ms = 200;
+      curve = "ease";
+    };
+
+    dim_unfocused = {
+      enabled = false;
+      duration_ms = 200;
+      curve = "ease";
+      dim = 0.0;
+    };
+
+    layers = {
+      enabled = true;
+      duration_ms = 175;
+      curve = "easeoutcubic";
+    };
+  };
+
   windowRules = [
     { blur = true; }
     ({ match.app_id = "^dev.noctalia.Noctalia$"; } // floating 1020 900)
@@ -192,6 +284,7 @@ in
     settings = {
       inherit
         general
+        animation
         appearance
         input
         layout
