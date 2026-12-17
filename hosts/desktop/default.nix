@@ -15,6 +15,7 @@
     "system/virtualisation"
     "gaming/steam"
     "system/desktop"
+    "system/stylix"
   ];
 
   boot = {

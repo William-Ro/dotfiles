@@ -1,10 +1,10 @@
 { config, ... }:
 let
-  inherit (config.palette.terminal) normal;
+  colors = config.lib.stylix.colors.withHashtag;
 
   box = format: {
     type = "custom";
-    outputColor = normal.blue;
+    outputColor = colors.base0D;
     inherit format;
   };
 
@@ -13,9 +13,9 @@ let
     keyColor = color;
   };
 
-  system = row normal.green;
-  hardware = row normal.blue;
-  software = row normal.yellow;
+  system = row colors.base0B;
+  hardware = row colors.base0D;
+  software = row colors.base0A;
 in
 {
   programs.fastfetch = {
@@ -28,8 +28,8 @@ in
 
       display = {
         color = {
-          keys = normal.green;
-          title = normal.blue;
+          keys = colors.base0B;
+          title = colors.base0D;
         };
         percent.type = 9;
         separator = " 󰁔 ";
@@ -41,8 +41,8 @@ in
           system "title" " ╭─ "
           // {
             color = {
-              user = normal.green;
-              host = normal.green;
+              user = colors.base0B;
+              host = colors.base0B;
             };
           }
         )
