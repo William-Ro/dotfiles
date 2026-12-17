@@ -21,6 +21,7 @@
     "common/zsh"
     "common/starship"
     "common/umbriel"
+    "common/stylix"
     "common/theme"
     "common/herdr"
     "common/opencode"

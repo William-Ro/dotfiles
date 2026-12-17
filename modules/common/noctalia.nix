@@ -88,8 +88,6 @@ let
   };
 in
 {
-  xdg.configFile."noctalia/palettes/${config.palette.name}.json".source = config.paletteFile;
-
   programs.noctalia = {
     enable = true;
     settings = {
@@ -102,12 +100,6 @@ in
         ;
 
       shell.font_family = config.font;
-
-      theme = {
-        mode = "dark";
-        source = "custom";
-        custom_palette = config.palette.name;
-      };
 
       wallpaper = {
         enabled = true;

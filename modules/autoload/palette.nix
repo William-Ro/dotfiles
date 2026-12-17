@@ -4,17 +4,21 @@
   pkgs,
   ...
 }:
+let
+  colors = config.lib.stylix.colors.withHashtag;
+in
 {
   options = {
+    scheme = lib.mkOption { type = lib.types.path; };
     palette = lib.mkOption { type = lib.types.attrs; };
-    paletteFile = lib.mkOption { type = lib.types.package; };
     greeterPalette = lib.mkOption { type = lib.types.attrs; };
   };
 
   config = {
+    scheme = "${pkgs.base16-schemes}/share/themes/kanagawa.yaml";
+
     greeterPalette =
       removeAttrs config.palette [
-        "name"
         "terminal"
         "surface_container"
         "outline_variant"
@@ -25,59 +29,49 @@
         shadow = config.palette.surface;
       };
 
-    paletteFile = pkgs.writeText "palette.json" (
-      builtins.toJSON {
-        version = 2;
-        dark = removeAttrs config.palette [ "name" ];
-        light = removeAttrs config.palette [ "name" ];
-      }
-    );
-
     palette = {
-      name = "Kemuri Hokkaido";
-
-      primary = "#CBAA7F";
-      on_primary = "#141211";
-      secondary = "#597885";
-      on_secondary = "#B19F8D";
-      tertiary = "#9F6E53";
-      on_tertiary = "#141211";
-      error = "#A64616";
-      on_error = "#141211";
-      surface = "#141211";
-      on_surface = "#B19F8D";
-      surface_container = "#1C1E1E";
-      on_surface_variant = "#B19F8D";
-      outline_variant = "#272E31";
-      hover = "#A64616";
-      on_hover = "#B19F8D";
+      primary = colors.base0D;
+      on_primary = colors.base00;
+      secondary = colors.base0E;
+      on_secondary = colors.base00;
+      tertiary = colors.base0C;
+      on_tertiary = colors.base00;
+      error = colors.base08;
+      on_error = colors.base00;
+      surface = colors.base00;
+      on_surface = colors.base05;
+      surface_container = colors.base01;
+      on_surface_variant = colors.base04;
+      outline_variant = colors.base03;
+      hover = colors.base0C;
+      on_hover = colors.base00;
 
       terminal = {
-        background = "#141211";
-        foreground = "#B19F8D";
-        cursor = "#B19F8D";
-        cursor_text = "#141211";
-        selection_bg = "#B19F8D";
-        selection_fg = "#141211";
+        background = colors.base00;
+        foreground = colors.base05;
+        cursor = colors.base05;
+        cursor_text = colors.base00;
+        selection_bg = colors.base02;
+        selection_fg = colors.base05;
         normal = {
-          black = "#141211";
-          red = "#A64616";
-          green = "#7F9DA4";
-          yellow = "#CBAA7F";
-          blue = "#597885";
-          magenta = "#9F6E53";
-          cyan = "#71888F";
-          white = "#B19F8D";
+          black = colors.base00;
+          red = colors.base08;
+          green = colors.base0B;
+          yellow = colors.base0A;
+          blue = colors.base0D;
+          magenta = colors.base0E;
+          cyan = colors.base0C;
+          white = colors.base05;
         };
         bright = {
-          black = "#3E3C3B";
-          red = "#B6673F";
-          green = "#96AEB4";
-          yellow = "#D4B996";
-          blue = "#76909A";
-          magenta = "#B08871";
-          cyan = "#8A9DA3";
-          white = "#BFB0A1";
+          black = colors.base03;
+          red = colors.base08;
+          green = colors.base0B;
+          yellow = colors.base0A;
+          blue = colors.base0D;
+          magenta = colors.base0E;
+          cyan = colors.base0C;
+          white = colors.base07;
         };
       };
     };
