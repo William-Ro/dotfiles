@@ -5,6 +5,10 @@ let
     default = {
       position = "top";
       margin_ends = 0;
+      thickness = 35;
+      scale = 1.05;
+      widget_spacing = 10;
+      font_family = "JetBrainsMono NF";
       start = [ "workspaces" ];
       center = [
         "weather"
