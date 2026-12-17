@@ -136,7 +136,13 @@ let
 
   appearance.blur.radius = 3;
 
-  input.keyboard.numlock_toggle = true;
+  input = {
+    keyboard.numlock_toggle = true;
+    touchpad = {
+      tap = true;
+      natural_scroll = false;
+    };
+  };
 
   layout = {
     extent_presets = [
@@ -156,7 +162,13 @@ let
       {
         match.title = "^(Picture-in-Picture|Picture in picture)$";
         default_floating = true;
+        default_floating_size = {
+          width = 0.23;
+          height = 0.23;
+        };
         default_maximize = false;
+        default_focused = false;
+        default_pinned = true;
       }
       // bottomRight 20 20
     )
@@ -172,13 +184,13 @@ let
 
   layerRules = [
     {
-      match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$";
+      match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|window-switcher|desktop-widget-[^\"]*)$";
       blur = true;
       blur_ignore_alpha = 0.4;
       blur_popups = true;
     }
     {
-      match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$";
+      match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd|window-switcher)$";
       blur_optimized = false;
     }
   ];
