@@ -34,7 +34,6 @@
       gtk.enable = true;
       lazygit.enable = true;
       noctalia.enable = true;
-      starship.enable = true;
       yazi.enable = true;
     };
   };
