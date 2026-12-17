@@ -21,6 +21,7 @@
     "common/zsh"
     "common/starship"
     "common/umbriel"
+    "common/theme"
     "common/vscode"
 
     "gaming"

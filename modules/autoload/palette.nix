@@ -1,6 +1,22 @@
-{ lib, ... }:
 {
-  options.palette = lib.mkOption { type = lib.types.attrs; };
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  options = {
+    palette = lib.mkOption { type = lib.types.attrs; };
+    paletteFile = lib.mkOption { type = lib.types.package; };
+  };
+
+  config.paletteFile = pkgs.writeText "palette.json" (
+    builtins.toJSON {
+      version = 2;
+      dark = removeAttrs config.palette [ "name" ];
+      light = removeAttrs config.palette [ "name" ];
+    }
+  );
 
   config.palette = {
     name = "Kemuri Hokkaido";
