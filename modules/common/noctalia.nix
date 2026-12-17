@@ -7,6 +7,7 @@ let
     default = {
       position = "top";
       margin_ends = 0;
+      radius = 0;
       thickness = builtins.floor (34 * scale);
       inherit scale;
       widget_spacing = 10;
