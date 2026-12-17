@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   scale = 1.05;
 
@@ -33,6 +33,37 @@ let
     clock.format = "{:%b %d  %-I:%M %p}";
   };
 
+  monitors = {
+    DP-3 = {
+      width = 2560;
+      height = 1440;
+    };
+    eDP-1 = {
+      width = 1920;
+      height = 1080;
+    };
+  };
+
+  lockscreen_widgets = {
+    enabled = true;
+    widget = lib.concatMapAttrs (output: size: {
+      "lockscreen-login-box@${output}" = {
+        type = "login_box";
+        inherit output;
+        settings.layout = "compact";
+      };
+      "clock@${output}" = {
+        type = "clock";
+        inherit output;
+        cx = size.width / 2.0;
+        cy = size.height / 2.0 - 200.0;
+        box_width = 480.0;
+        box_height = 160.0;
+        settings.format = "{:%H:%M}";
+      };
+    }) monitors;
+  };
+
   location.auto_locate = true;
 
   weather = {
@@ -50,6 +81,7 @@ in
         bar
         widget
         location
+        lockscreen_widgets
         weather
         ;
 
@@ -65,6 +97,8 @@ in
         enabled = true;
         default.path = config.wallpaper;
       };
+
+      lockscreen.transition = [ "fade" ];
 
       idle.behavior = {
         lock = {
