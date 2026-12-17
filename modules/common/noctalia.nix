@@ -8,7 +8,6 @@ let
       thickness = 35;
       scale = 1.05;
       widget_spacing = 10;
-      font_family = "JetBrainsMono NF";
       start = [ "workspaces" ];
       center = [
         "weather"
@@ -64,7 +63,7 @@ in
         weather
         ;
 
-      shell.font = config.font;
+      shell.font_family = config.font;
 
       theme = {
         mode = "dark";
