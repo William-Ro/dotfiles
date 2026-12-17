@@ -41,7 +41,7 @@
   };
 
   programs = {
-    zsh.enable = true;
+    fish.enable = true;
   };
 
   users.users.${config.username} = {
@@ -51,7 +51,7 @@
       "networkmanager"
       "podman"
     ];
-    shell = pkgs.zsh;
+    shell = pkgs.fish;
   };
 
   system.stateVersion = "26.11";
