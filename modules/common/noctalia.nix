@@ -41,7 +41,7 @@ let
     clock.format = "{:%b %d  %-I:%M %p}";
     weather = {
       show_temperature = true;
-      show_condition = true;
+      show_condition = false;
     };
   };
 
