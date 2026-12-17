@@ -30,10 +30,8 @@ let
         ];
 
   colors = {
-    primary = palette.primary;
-    secondary = palette.secondary;
+    inherit (palette) primary secondary error;
     accent = palette.tertiary;
-    error = palette.error;
     warning = terminal.normal.yellow;
     success = terminal.normal.green;
     info = terminal.normal.cyan;
@@ -92,7 +90,7 @@ in
 
     cli = {
       theme = {
-        name = palette.name;
+        inherit (palette) name;
         mode = "dark";
       };
       animations = true;
