@@ -132,6 +132,7 @@ let
   general = {
     mod_key = "Alt";
     autostart = [ "noctalia" ];
+    show_cheatsheet = false;
   };
 
   appearance.blur.radius = 3;
