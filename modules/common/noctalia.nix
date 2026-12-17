@@ -20,10 +20,7 @@ let
       end = [
         "tray"
         "notifications"
-        "battery"
-        "network"
         "volume"
-        "control-center"
         "session"
       ];
     };
