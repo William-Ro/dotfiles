@@ -66,6 +66,8 @@ in
         default.path = config.wallpaper;
       };
 
+      lockscreen.transition = [ "fade" ];
+
       idle.behavior = {
         lock = {
           timeout = 900;
