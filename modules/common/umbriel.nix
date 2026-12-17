@@ -4,60 +4,54 @@
   ...
 }:
 let
+  once = action: {
+    inherit action;
+    repeat = false;
+  };
+  locked = action: {
+    inherit action;
+    allow_when_locked = true;
+  };
+  lockedOnce = action: locked action // { repeat = false; };
+  spawn = command: "spawn ${command}";
+  noctalia = command: spawn "noctalia msg ${command}";
+
+  floating = width: height: {
+    default_floating = true;
+    default_floating_size_px = { inherit width height; };
+  };
+  bottomRight = x: y: {
+    default_position = {
+      inherit x y;
+      anchor = "bottom_right";
+    };
+  };
+
   applications = {
-    "Mod+Return" = {
-      action = "spawn alacritty";
-      repeat = false;
-    };
+    "Mod+Return" = once (spawn "alacritty");
   };
+
   panels = {
-    "Mod+Space" = "spawn noctalia msg panel-toggle launcher";
-    "Mod+Shift+S" = "spawn noctalia msg screenshot-region";
-    "Mod+Shift+L" = "spawn noctalia msg session lock";
-    "Mod+V" = "spawn noctalia msg panel-toggle clipboard";
-    "Mod+S" = "spawn noctalia msg panel-toggle control-center";
+    "Mod+Space" = noctalia "panel-toggle launcher";
+    "Mod+Shift+S" = noctalia "screenshot-region";
+    "Mod+Shift+L" = noctalia "session lock";
+    "Mod+V" = noctalia "panel-toggle clipboard";
+    "Mod+S" = noctalia "panel-toggle control-center";
   };
+
   media = {
-    "XF86AudioRaiseVolume" = {
-      action = "spawn noctalia msg volume-up";
-      allow_when_locked = true;
-    };
-    "XF86AudioLowerVolume" = {
-      action = "spawn noctalia msg volume-down";
-      allow_when_locked = true;
-    };
-    "XF86AudioMute" = {
-      action = "spawn noctalia msg volume-mute";
-      allow_when_locked = true;
-      repeat = false;
-    };
-    "XF86AudioPlay" = {
-      action = "spawn noctalia msg media toggle";
-      allow_when_locked = true;
-      repeat = false;
-    };
-    "XF86AudioNext" = {
-      action = "spawn noctalia msg media next";
-      allow_when_locked = true;
-    };
-    "XF86AudioPrev" = {
-      action = "spawn noctalia msg media previous";
-      allow_when_locked = true;
-    };
-    "XF86MonBrightnessUp" = {
-      action = "spawn noctalia msg brightness-up";
-      allow_when_locked = true;
-    };
-    "XF86MonBrightnessDown" = {
-      action = "spawn noctalia msg brightness-down";
-      allow_when_locked = true;
-    };
+    "XF86AudioRaiseVolume" = locked (noctalia "volume-up");
+    "XF86AudioLowerVolume" = locked (noctalia "volume-down");
+    "XF86AudioMute" = lockedOnce (noctalia "volume-mute");
+    "XF86AudioPlay" = lockedOnce (noctalia "media toggle");
+    "XF86AudioNext" = locked (noctalia "media next");
+    "XF86AudioPrev" = locked (noctalia "media previous");
+    "XF86MonBrightnessUp" = locked (noctalia "brightness-up");
+    "XF86MonBrightnessDown" = locked (noctalia "brightness-down");
   };
+
   session = {
-    "Mod+Q" = {
-      action = "window-close";
-      repeat = false;
-    };
+    "Mod+Q" = once "window-close";
     "Mod+Escape" = "session-quit";
     "Mod+Shift+Escape" = {
       action = "shortcuts-inhibit-toggle";
@@ -65,6 +59,7 @@ let
       repeat = false;
     };
   };
+
   windowFocus = {
     "Mod+Left" = "window-focus-left";
     "Mod+Down" = "window-focus-down";
@@ -74,39 +69,21 @@ let
     "Mod+J" = "window-focus-down";
     "Mod+K" = "window-focus-up";
     "Mod+L" = "window-focus-right";
-    "Mod+F1" = "window-focus-next";
-    "Mod+Shift+T" = {
-      action = "window-focus-switch-floating";
-      repeat = false;
-    };
+    "Mod+Shift+T" = once "window-focus-switch-floating";
     "Mod+WheelUp" = "window-focus-left";
     "Mod+WheelDown" = "window-focus-right";
   };
+
   windowActions = {
     "Mod+Shift+Left" = "column-move-left";
     "Mod+Shift+Down" = "window-move-down";
     "Mod+Shift+Up" = "window-move-up";
     "Mod+Shift+Right" = "column-move-right";
-    "Mod+T" = {
-      action = "window-toggle-floating";
-      repeat = false;
-    };
-    "Mod+P" = {
-      action = "window-toggle-pinned";
-      repeat = false;
-    };
-    "Mod+M" = {
-      action = "window-toggle-maximize-to-edges";
-      repeat = false;
-    };
-    "Mod+F" = {
-      action = "window-toggle-maximize";
-      repeat = false;
-    };
-    "Mod+Ctrl+F" = {
-      action = "window-toggle-fullscreen";
-      repeat = false;
-    };
+    "Mod+T" = once "window-toggle-floating";
+    "Mod+P" = once "window-toggle-pinned";
+    "Mod+M" = once "window-toggle-maximize-to-edges";
+    "Mod+F" = once "window-toggle-maximize";
+    "Mod+Ctrl+F" = once "window-toggle-fullscreen";
     "Mod+R" = "window-cycle-primary-extent";
     "Mod+Shift+R" = "window-cycle-primary-extent-back";
     "Mod+Minus" = "window-modify-primary-extent -0.02";
@@ -117,31 +94,22 @@ let
     "Mod+Period" = "window-consume-right";
     "Mod+Ctrl+Comma" = "window-consume-from-left";
     "Mod+Ctrl+Period" = "window-consume-from-right";
-    "Mod+W" = {
-      action = "column-toggle-tabbed";
-      repeat = false;
-    };
+    "Mod+W" = once "column-toggle-tabbed";
   };
+
   scratchpad = {
-    "Mod+Shift+Space" = {
-      action = "window-move-to-scratchpad";
-      repeat = false;
-    };
-    "Mod+Ctrl+Space" = {
-      action = "window-restore-from-scratchpad";
-      repeat = false;
-    };
+    "Mod+Shift+Space" = once "window-move-to-scratchpad";
+    "Mod+Ctrl+Space" = once "window-restore-from-scratchpad";
     "Mod+Tab" = "scratchpad-focus-next";
     "Mod+Ctrl+Tab" = "scratchpad-toggle";
   };
+
   view = {
     "Mod+Ctrl+WheelUp" = "zoom-in";
     "Mod+Ctrl+WheelDown" = "zoom-out";
-    "Mod+O" = {
-      action = "overview-toggle";
-      repeat = false;
-    };
+    "Mod+O" = once "overview-toggle";
   };
+
   workspaces = builtins.listToAttrs (
     lib.concatMap (
       n:
@@ -160,6 +128,60 @@ let
       ]
     ) (lib.range 1 9)
   );
+
+  general = {
+    mod_key = "Alt";
+    autostart = [ "noctalia" ];
+  };
+
+  appearance.blur.radius = 3;
+
+  input.keyboard.numlock_toggle = true;
+
+  layout = {
+    extent_presets = [
+      0.333
+      0.5
+      0.667
+    ];
+    scrolling.default_extent_fraction = 1.0;
+  };
+
+  windowRules = [
+    { blur = true; }
+    ({ match.app_id = "^dev.noctalia.Noctalia$"; } // floating 1020 900)
+    ({ match.app_id = "^dev.noctalia.UmbrielSharePicker$"; } // floating 800 600)
+    ({ match.app_id = "^dev.noctalia.UmbrielShortcuts$"; } // floating 940 640)
+    (
+      {
+        match.title = "^(Picture-in-Picture|Picture in picture)$";
+        default_floating = true;
+        default_maximize = false;
+      }
+      // bottomRight 20 20
+    )
+    (
+      {
+        match.title = "^notificationtoasts_.+_desktop";
+        default_focused = false;
+        default_pinned = true;
+      }
+      // bottomRight 0 0
+    )
+  ];
+
+  layerRules = [
+    {
+      match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$";
+      blur = true;
+      blur_ignore_alpha = 0.4;
+      blur_popups = true;
+    }
+    {
+      match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$";
+      blur_optimized = false;
+    }
+  ];
 in
 {
   imports = [ inputs.umbriel.homeModules.default ];
@@ -168,91 +190,14 @@ in
     enable = true;
     package = null;
     settings = {
-      general = {
-        mod_key = "Alt";
-        autostart = [ "noctalia" ];
-      };
-
-      appearance.blur.radius = 3;
-
-      input.keyboard.numlock_toggle = true;
-
-      layout = {
-        extent_presets = [
-          0.333
-          0.5
-          0.667
-        ];
-        scrolling.default_extent_fraction = 1.0;
-      };
-
-      hot_corners.top_left = {
-        enabled = true;
-        delay_ms = 500;
-        action = "overview-open";
-      };
-
-      window_rule = [
-        { blur = true; }
-        {
-          match.app_id = "^dev.noctalia.Noctalia$";
-          default_floating = true;
-          default_floating_size_px = {
-            width = 1020;
-            height = 900;
-          };
-        }
-        {
-          match.app_id = "^dev.noctalia.UmbrielSharePicker$";
-          default_floating = true;
-          default_floating_size_px = {
-            width = 800;
-            height = 600;
-          };
-        }
-        {
-          match.app_id = "^dev.noctalia.UmbrielShortcuts$";
-          default_floating = true;
-          default_floating_size_px = {
-            width = 940;
-            height = 640;
-          };
-        }
-        {
-          match.title = "^(Picture-in-Picture|Picture in picture)$";
-          default_floating = true;
-          default_maximize = false;
-          default_position = {
-            x = 20;
-            y = 20;
-            anchor = "bottom_right";
-          };
-        }
-        {
-          match.title = "^notificationtoasts_.+_desktop";
-          default_position = {
-            x = 0;
-            y = 0;
-            anchor = "bottom_right";
-          };
-          default_focused = false;
-          default_pinned = true;
-        }
-      ];
-
-      layer_rule = [
-        {
-          match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$";
-          blur = true;
-          blur_ignore_alpha = 0.4;
-          blur_popups = true;
-        }
-        {
-          match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$";
-          blur_optimized = false;
-        }
-      ];
-
+      inherit
+        general
+        appearance
+        input
+        layout
+        ;
+      window_rule = windowRules;
+      layer_rule = layerRules;
       keybinds =
         applications
         // panels
