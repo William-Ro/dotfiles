@@ -50,16 +50,20 @@ let
       "lockscreen-login-box@${output}" = {
         type = "login_box";
         inherit output;
+        cx = size.width / 2.0;
+        cy = size.height / 2.0 + 60.0;
         settings.layout = "compact";
       };
       "clock@${output}" = {
         type = "clock";
         inherit output;
         cx = size.width / 2.0;
-        cy = size.height / 2.0 - 200.0;
-        box_width = 480.0;
-        box_height = 160.0;
-        settings.format = "{:%H:%M}";
+        cy = size.height / 2.0 - 80.0;
+        scale = 2.5;
+        settings = {
+          format = "{:%H:%M}";
+          background = false;
+        };
       };
     }) monitors;
   };
