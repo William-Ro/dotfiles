@@ -55,6 +55,11 @@ let
   };
 in
 {
+  xdg.configFile."noctalia/palettes/${config.palette.name}.json".text = builtins.toJSON {
+    version = 2;
+    dark = removeAttrs config.palette [ "name" ];
+  };
+
   programs.noctalia = {
     enable = true;
     settings = {
@@ -69,8 +74,8 @@ in
 
       theme = {
         mode = "dark";
-        source = "builtin";
-        builtin = config.theme;
+        source = "custom";
+        custom_palette = config.palette.name;
       };
 
       wallpaper = {
