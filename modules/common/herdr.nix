@@ -1,7 +1,6 @@
 { config, ... }:
 let
-  inherit (config) palette;
-  inherit (palette) terminal;
+  colors = config.lib.stylix.colors.withHashtag;
 in
 {
   programs.herdr = {
@@ -14,30 +13,30 @@ in
         name = "terminal";
         auto_switch = false;
         custom = {
-          accent = palette.primary;
-          panel_bg = palette.surface;
-          sidebar_bg = palette.surface;
-          active_row_bg = palette.surface_container;
-          selection_bg = palette.surface_container;
-          surface0 = palette.surface_container;
-          surface1 = palette.outline_variant;
-          surface_dim = palette.surface;
-          overlay0 = terminal.bright.black;
-          overlay1 = palette.on_surface_variant;
-          text = palette.on_surface;
-          subtext0 = palette.on_surface_variant;
-          mauve = terminal.normal.magenta;
-          green = terminal.normal.green;
-          yellow = terminal.normal.yellow;
-          red = terminal.normal.red;
-          blue = terminal.normal.blue;
-          teal = terminal.normal.cyan;
-          peach = palette.tertiary;
+          accent = colors.base0D;
+          panel_bg = colors.base00;
+          sidebar_bg = colors.base00;
+          active_row_bg = colors.base01;
+          selection_bg = colors.base01;
+          surface0 = colors.base01;
+          surface1 = colors.base03;
+          surface_dim = colors.base00;
+          overlay0 = colors.base03;
+          overlay1 = colors.base04;
+          text = colors.base05;
+          subtext0 = colors.base04;
+          mauve = colors.base0E;
+          green = colors.base0B;
+          yellow = colors.base0A;
+          red = colors.base08;
+          blue = colors.base0D;
+          teal = colors.base0C;
+          peach = colors.base09;
         };
       };
 
       ui = {
-        accent = palette.primary;
+        accent = colors.base0D;
         status_indicators = "symbols";
         toast.delivery = "herdr";
         sound.enabled = true;

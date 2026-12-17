@@ -1,29 +1,29 @@
 { config, ... }:
 let
-  inherit (config) palette;
+  colors = config.lib.stylix.colors.withHashtag;
 in
 {
   programs.zsh = {
     enable = true;
     autosuggestion = {
       enable = true;
-      highlight = "fg=${palette.terminal.bright.black}";
+      highlight = "fg=${colors.base03}";
     };
     syntaxHighlighting = {
       enable = true;
       styles = {
-        command = "fg=${palette.primary}";
-        builtin = "fg=${palette.primary}";
-        function = "fg=${palette.primary}";
-        alias = "fg=${palette.primary}";
-        precommand = "fg=${palette.primary},underline";
-        reserved-word = "fg=${palette.tertiary}";
-        commandseparator = "fg=${palette.on_surface_variant}";
-        path = "fg=${palette.on_surface},underline";
-        globbing = "fg=${palette.secondary}";
-        single-quoted-argument = "fg=${palette.terminal.normal.green}";
-        double-quoted-argument = "fg=${palette.terminal.normal.green}";
-        unknown-token = "fg=${palette.error}";
+        command = "fg=${colors.base0D}";
+        builtin = "fg=${colors.base0D}";
+        function = "fg=${colors.base0D}";
+        alias = "fg=${colors.base0D}";
+        precommand = "fg=${colors.base0D},underline";
+        reserved-word = "fg=${colors.base0C}";
+        commandseparator = "fg=${colors.base04}";
+        path = "fg=${colors.base05},underline";
+        globbing = "fg=${colors.base0E}";
+        single-quoted-argument = "fg=${colors.base0B}";
+        double-quoted-argument = "fg=${colors.base0B}";
+        unknown-token = "fg=${colors.base08}";
       };
     };
     enableCompletion = false;
