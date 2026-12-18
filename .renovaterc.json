@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     // Shared base config
-    "github>William-Ro/renovate-config//default.json5"
+    "github>ceapot/renovate-config//default.json5"
   ],
   "lockFileMaintenance": {
     "enabled": true,
