@@ -17,8 +17,8 @@ with lib;
   };
 
   config = {
-    username = "deishuu";
-    git_username = "William-Ro";
+    username = "ceapot";
+    git_username = "ceapot";
     git_usermail = "me@ceapot.com";
 
     home_path = lib.mkDefault "/home/${config.username}";

@@ -1,5 +1,5 @@
 {
-  description = "deishuu nixos configuration";
+  description = "ceapot nixos configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
