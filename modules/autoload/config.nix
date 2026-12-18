@@ -17,9 +17,9 @@ with lib;
   };
 
   config = {
-    username = "deishuu";
-    git_username = "William-Ro";
-    git_usermail = "william.r2409@gmail.com";
+    username = "ceapot";
+    git_username = "ceapot";
+    git_usermail = "me@ceapot.com";
 
     home_path = lib.mkDefault "/home/${config.username}";
     font = "JetBrainsMono Nerd Font";
