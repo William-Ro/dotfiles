@@ -10,7 +10,7 @@ _: {
       };
       raspberrypi = {
         HostName = "192.168.1.53";
-        User = "deishuu";
+        User = "ceapot";
       };
       truenas = {
         HostName = "192.168.1.42";
