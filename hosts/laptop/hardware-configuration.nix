@@ -19,6 +19,7 @@
       availableKernelModules = [
         "xhci_pci"
         "nvme"
+        "uas"
         "usb_storage"
         "sd_mod"
       ];
@@ -29,12 +30,12 @@
   };
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/be11449d-26ef-4cfc-b53e-412dd16e868f";
+    device = "/dev/disk/by-uuid/8e00e9b1-e56d-40aa-b6e3-b498b45715e6";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/AB85-1E0D";
+    device = "/dev/disk/by-uuid/7C1A-A19F";
     fsType = "vfat";
     options = [
       "fmask=0077"
@@ -43,7 +44,7 @@
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-uuid/3e94fc06-a90f-4e04-b027-7de5e7322fd2"; }
+    { device = "/dev/disk/by-uuid/918e3328-12f3-4cd9-a18a-07cb6d991510"; }
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
