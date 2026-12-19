@@ -17,6 +17,7 @@ let
         "tray"
         "notifications"
         "volume"
+        "battery"
         "session"
       ];
     };
