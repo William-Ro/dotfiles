@@ -31,6 +31,7 @@ let
     };
     network.show_label = false;
     volume.show_label = false;
+    battery.show_label = false;
     clock.format = "{:%b %d  %-I:%M %p}";
   };
 
